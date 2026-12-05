@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Build Odd Parity-9 Tables</title>
+<!--
+/***********************************************************************
+* retro-1130/software Parity-9-Gen.html
+************************************************************************
+* Copyright (c) 2026, Paul Kimpel.
+* Licensed under the MIT License, see
+*       http://www.opensource.org/licenses/mit-license.php
+************************************************************************
+* IBM 1130 generate a table of 9-bit binary codes where the high-order
+* bit is forced to odd parity.
+************************************************************************
+* 2026-11-20  P.Kimpel
+*   Original version, from retro-1620 Parity-8-Gen.
+***********************************************************************/
+-->
+    <meta name="Author" content="Paul Kimpel">
+
+</head>
+<body>
+<script>
+"use strict";
+
+function parity9(c) {
+    /* Compute odd parity over 9 bits. Returns the original code
+    with the parity bit inserted in the 9th (high-order) bit */
+
+    let p = (c & 1) ^ ((c >>> 1) & 1) ^ ((c >>> 2) & 1) ^ ((c >>> 3) & 1) ^
+            ((c >>> 4) & 1) ^ ((c >>> 5) & 1) ^ ((c >>> 6) & 1) ^ ((c >>> 7) & 1) ^ 1;
+    return (c & 0b011111111) | (p << 8);
+}
+
+function pic9n(v, n) {
+    /* Formats a value padded with leading zeroes to length "n" */
+    let text = v.toString();
+
+    if (text.length > n) {
+        text = text.slice(-n);
+    } else {
+        text = text.padStart(n, "0");
+    }
+    return text;
+}
+
+
+document.write("<h3>Build Odd Parity-8 Table</h3>");
+
+// Build the odd-parity codes
+document.write("<pre>");
+for (let c=0; c<512; ++c) {
+    document.write("0b" + parity9(c).toString(2).padStart(9, "0") + ",\n");
+}
+document.write("</pre>");
+
+</script>
+</body>
+</html>

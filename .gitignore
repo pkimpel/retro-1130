@@ -1,0 +1,25 @@
+#############
+## Windows detritus
+#############
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+#IIS config file
+web.config
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Mac crap
+.DS_Store
+
+# Project-specific files
+/*.tws                  # TextPad Workspace files
+/*.vbs                  # VBScript (obsolete)
+/*.wsf                  # Windows Script Host (obsolete)
+*.tws

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>retro-1130 Control Panel</title>
+<!--
+/***********************************************************************
+* retro-1130/webUI ControlPanel.html
+************************************************************************
+* Copyright (c) 2026, Paul Kimpel.
+* Licensed under the MIT License, see
+*       http://www.opensource.org/licenses/mit-license.php
+************************************************************************
+* IBM 1130 Emulator Control Panel page.
+************************************************************************
+* 2026-11-20  P.Kimpel
+*   Original version, from retro-1620 ControlPanel.html.
+***********************************************************************/
+-->
+<meta name="Author" content="Paul Kimpel">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link id=defaultStyleSheet rel=stylesheet type="text/css" href="./Common.css">
+<link id=supervisoryStyleSheet rel=stylesheet type="text/css" href="./ControlPanel.css">
+</head>
+
+<body class=panelBody>
+
+<div id=LogoContainer>
+    <img id=IBMLogo src="./resources/IBM-logo-BW.png" alt="IBM Logo">
+    <img id=IBM1130Logo src="./resources/IBM-1130-Logo.png" alt="IBM 1130 Logo">
+    <div id=IBM1130TagLine>Computing<br>System</div>
+    <div id=EmulatorVersionDiv>retro-1130 <span id=EmulatorVersion>?.??</span></div>
+</div>
+
+<div id=TopContainer>
+
+    <div id=LampFrame>
+        <table id=LampTable>
+        <colgroup>
+            <col class="lampLabelCol">
+            <col class="lampCellCol" span=16>
+            <col class="lampCellCol" span=10>
+            <col class="lampLabelCol">
+            <col class="lampCellCol" span=7>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td class="lampLabel">INSTRUCTION<br>ADDRESS
+                <td class="lampCell lampGray lampHidden"    ><span id=IR0></td></span>
+                <td class="lampCell lampGray"               ><span id=IR1>1</span>
+                <td class="lampCell lampGray"               ><span id=IR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=IR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=IR4>4</span>
+                <td class="lampCell lampGray"               ><span id=IR5>5</span>
+                <td class="lampCell lampGray"               ><span id=IR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=IR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=IR8>8</span>
+                <td class="lampCell lampGray"               ><span id=IR9>9</span>
+                <td class="lampCell lampGray"               ><span id=IR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=IR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=IR12>12</span>
+                <td class="lampCell lampGray"               ><span id=IR13>13</span>
+                <td class="lampCell lampGray"               ><span id=IR14>14</span>
+                <td class="lampCell lampGray"               ><span id=IR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=T0>T0</span>
+                <td class="lampCell"                        ><span id=T1>T1</span>
+                <td class="lampCell"                        ><span id=T2>T2</span>
+                <td class="lampCell"                        ><span id=T3>T3</span>
+                <td class="lampCell"                        ><span id=T4>T4</span>
+                <td class="lampCell"                        ><span id=T5>T5</span>
+                <td class="lampCell"                        ><span id=T6>T6</span>
+                <td class="lampCell"                        ><span id=T7>T7</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">OPERATION<br>REGISTER
+                <td class="lampCell lampGray"               ><span id=OR0>0</span>
+                <td class="lampCell lampGray"               ><span id=OR1>1</span>
+                <td class="lampCell lampGray"               ><span id=OR2>2</span>
+                <td class="lampCell lampGray"               ><span id=OR3>3</span>
+                <td class="lampCell lampGray"               ><span id=OR4>4</span>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+            <tr>
+                <td class="lampCell" colspan=35></td>
+            <tr>
+                <td class="lampLabel">STORAGE<br>ADDRESS
+                <td class="lampCell lampGray lampHidden"    ><span id=MR0></td></span>
+                <td class="lampCell lampGray"               ><span id=MR1>1</span>
+                <td class="lampCell lampGray"               ><span id=MR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=MR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=MR4>4</span>
+                <td class="lampCell lampGray"               ><span id=MR5>5</span>
+                <td class="lampCell lampGray"               ><span id=MR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=MR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=MR8>8</span>
+                <td class="lampCell lampGray"               ><span id=MR9>9</span>
+                <td class="lampCell lampGray"               ><span id=MR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=MR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=MR12>12</span>
+                <td class="lampCell lampGray"               ><span id=MR13>13</span>
+                <td class="lampCell lampGray"               ><span id=MR14>14</span>
+                <td class="lampCell lampGray"               ><span id=MR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=I1>I1</span>
+                <td class="lampCell"                        ><span id=I2>I2</span>
+                <td class="lampCell"                        ><span id=IX>IX</span>
+                <td class="lampCell"                        ><span id=IA>IA</span>
+                <td class="lampCell"                        ><span id=E1>E1</span>
+                <td class="lampCell"                        ><span id=E2>E2</span>
+                <td class="lampCell"                        ><span id=E3>E3</span>
+                <td class="lampCell"                        ><span id=X7>X7</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">OPERATION<br>FLAGS
+                <td class="lampCell lampGray"               ><span id=IF5>0</span>
+                <td class="lampCell lampGray"               ><span id=IT6>1</span>
+                <td class="lampCell lampGray"               ><span id=IY7>2</span>
+                <td class="lampCell lampGray"               ><span id=IM8>3</span>
+                <td class="lampCell lampGray"               ><span id=IM9>4</span>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+            <tr>
+                <td class="lampCell" colspan=35></td>
+            <tr>
+                <td class="lampLabel">STORAGE<br>BUFFER
+                <td class="lampCell lampGray"               ><span id=BR0>0</span>
+                <td class="lampCell lampGray"               ><span id=BR1>1</span>
+                <td class="lampCell lampGray"               ><span id=BR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=BR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=BR4>4</span>
+                <td class="lampCell lampGray"               ><span id=BR5>5</span>
+                <td class="lampCell lampGray"               ><span id=BR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=BR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=BR8>8</span>
+                <td class="lampCell lampGray"               ><span id=BR9>9</span>
+                <td class="lampCell lampGray"               ><span id=BR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=BR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=BR12>12</span>
+                <td class="lampCell lampGray"               ><span id=BR13>13</span>
+                <td class="lampCell lampGray"               ><span id=BR14>14</span>
+                <td class="lampCell lampGray"               ><span id=BR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=P1>P1</span>
+                <td class="lampCell"                        ><span id=P2>P2</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=W>W</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=ADD>ADD</span>
+                <td class="lampCell"                        ><span id=AC>AC</span>
+                <td class="lampCell"                        ><span id=SC>SC</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">INDEX<br>REGISTER
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"               ><span id=XR1>1</span>
+                <td class="lampCell lampGray"               ><span id=XR2>2</span>
+                <td class="lampCell lampGray"               ><span id=XR3>3</span>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+            <tr>
+                <td class="lampCell" colspan=35></td>
+            <tr>
+                <td class="lampLabel">ARITHMETIC<br>FACTOR
+                <td class="lampCell lampGray"               ><span id=DR0>0</span>
+                <td class="lampCell lampGray"               ><span id=DR1>1</span>
+                <td class="lampCell lampGray"               ><span id=DR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=DR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=DR4>4</span>
+                <td class="lampCell lampGray"               ><span id=DR5>5</span>
+                <td class="lampCell lampGray"               ><span id=DR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=DR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=DR8>8</span>
+                <td class="lampCell lampGray"               ><span id=DR9>9</span>
+                <td class="lampCell lampGray"               ><span id=DR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=DR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=DR12>12</span>
+                <td class="lampCell lampGray"               ><span id=DR13>13</span>
+                <td class="lampCell lampGray"               ><span id=DR14>14</span>
+                <td class="lampCell lampGray"               ><span id=DR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"></td>
+                <td class="lampCell"></td>
+                <td class="lampCell"></td>
+                <td class="lampCell"></td>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=AS>AS</span>
+                <td class="lampCell"                        ><span id=TC>TC</span>
+                <td class="lampCell"                        ><span id=ZR>ZR</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">INTERRUPT<br>LEVELS
+                <td class="lampCell lampGray"               ><span id=IL0>0</span>
+                <td class="lampCell lampGray"               ><span id=IL1>1</span>
+                <td class="lampCell lampGray"               ><span id=IL2>2</span>
+                <td class="lampCell lampGray"               ><span id=IL3>3</span>
+                <td class="lampCell lampGray"               ><span id=IL4>4</span>
+                <td class="lampCell lampGray"               ><span id=IL5>5</span>
+                <td class="lampCell lampGray"></td>
+            <tr>
+                <td class="lampCell" colspan=35></td>
+            <tr>
+                <td class="lampLabel">ACCUMULATOR
+                <td class="lampCell lampGray"               ><span id=AR0>0</span>
+                <td class="lampCell lampGray"               ><span id=AR1>1</span>
+                <td class="lampCell lampGray"               ><span id=AR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=AR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=AR4>4</span>
+                <td class="lampCell lampGray"               ><span id=AR5>5</span>
+                <td class="lampCell lampGray"               ><span id=AR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=AR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=AR8>8</span>
+                <td class="lampCell lampGray"               ><span id=AR9>9</span>
+                <td class="lampCell lampGray"               ><span id=AR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=AR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=AR12>12</span>
+                <td class="lampCell lampGray"               ><span id=AR13>12</span>
+                <td class="lampCell lampGray"               ><span id=AR14>14</span>
+                <td class="lampCell lampGray"               ><span id=AR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell"                        ><span id=CE0>1</span>
+                <td class="lampCell"                        ><span id=CE1>2</span>
+                <td class="lampCell"                        ><span id=CE2>3</span>
+                <td class="lampCell"                        ><span id=CE3>4</span>
+                <td class="lampCell"                        ><span id=CE4>5</span>
+                <td class="lampCell"                        ><span id=CE5>6</span>
+                <td class="lampCell"                        ><span id=CE6>7</span>
+                <td class="lampCell"                        ><span id=CE7>8</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">CYCLE CONTROL<br>COUNTER
+                <td class="lampCell lampGray"               ><span id=CC0>32</span>
+                <td class="lampCell lampGray"               ><span id=CC1>16</span>
+                <td class="lampCell lampGray"               ><span id=CC2>8</span>
+                <td class="lampCell lampGray"               ><span id=CC3>4</span>
+                <td class="lampCell lampGray"               ><span id=CC4>2</span>
+                <td class="lampCell lampGray"               ><span id=CC5>1</span>
+                <td class="lampCell lampGray"></td>
+            <tr>
+                <td class="lampCell" colspan=35></td>
+            <tr>
+                <td class="lampLabel">ACCUMULATOR<br>EXTENSION
+                <td class="lampCell lampGray"               ><span id=QR0>0</span>
+                <td class="lampCell lampGray"               ><span id=QR1>1</span>
+                <td class="lampCell lampGray"               ><span id=QR2>2</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=QR3>3</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=QR4>4</span>
+                <td class="lampCell lampGray"               ><span id=QR5>5</span>
+                <td class="lampCell lampGray"               ><span id=QR6>6</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=QR7>7</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=QR8>8</span>
+                <td class="lampCell lampGray"               ><span id=QR9>9</span>
+                <td class="lampCell lampGray"               ><span id=QR10>10</span>
+                <td class="lampCell lampGray cellBarRight"  ><span id=QR11>11</span>
+                <td class="lampCell lampGray cellBarLeft"   ><span id=QR12>12</span>
+                <td class="lampCell lampGray"               ><span id=QR13>12</span>
+                <td class="lampCell lampGray"               ><span id=QR14>14</span>
+                <td class="lampCell lampGray"               ><span id=QR15>15</span>
+                <td class="lampCell"></td>
+                <td class="lampCell lampClear"              ><span id=RDY>RDY</span>
+                <td class="lampCell"                        ><span id=ABL>ABL</span>
+                <td class="lampCell"                        ><span id=REC>REC</span>
+                <td class="lampCell"                        ><span id=TSM>TSM</span>
+                <td class="lampCell"                        ><span id=BFR>BFR</span>
+                <td class="lampCell"                        ><span id=CLK>CLK</span>
+                <td class="lampCell"                        ><span id=DI>DI</span>
+                <td class="lampCell"                        ><span id=CP>CP</span>
+                <td class="lampCell"></td>
+                <td class="lampLabel">CONDITION<br>REGISTER
+                <td class="lampCell lampGray"               ><span id=CRC>C</span>
+                <td class="lampCell lampGray"               ><span id=CRO>O</span>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+                <td class="lampCell lampGray"></td>
+        </table>
+    </div>
+
+    <div id=ModeSelectorDiv>
+        <div id=ModeSwitchDiv></div>
+    </div>
+
+</div> <!-- TopContainer -->
+
+<div id=TypewriterContainer>
+    <div id=LeftControlsFrame>
+        <button id=AlarmSwitch class="panel">ALARM</button>
+        <button id=Spare1Lamp type=button class="panel whiteLamp blackBar2"></button>
+        <button id=DiskUnlockLamp type=button class="panel whiteLamp blackBar2">DISK<br>UNLOCK</button>
+        <button id=FileReadyLamp type=button class="panel greenLamp whiteBar2">FILE<br>READY</button>
+        <button id=RunLamp type=button class="panel greenLamp whiteBar2">RUN</button>
+        <button id=ParityCheckLamp type=button class="panel redLamp whiteBar2">PARITY<br>CHECK</button>
+        <button id=KBSelectLamp type=button class="panel whiteLamp blackBar2">K B<br>SELECT</button>
+        <button id=FormsCheckLamp type=button class="panel yellowLamp blackBar2">FORMS<br>CHECK</button>
+    </div>
+
+    <div id=ConsoleSwitchFrame>
+        <table id=ConsoleSwitchTable>
+        <colgroup>
+            <col span=16>
+        </tbody>
+            <tr>
+                <td class=cellBarLeft>0
+                <td>1
+                <td>2
+                <td>3
+                <td class=cellBarLeft>4
+                <td>5
+                <td>6
+                <td>7
+                <td class=cellBarLeft>8
+                <td>9
+                <td>10
+                <td>11
+                <td class=cellBarLeft>12
+                <td>13
+                <td>14
+                <td class=cellBarRight>15
+            <tr>
+                <td class=cellBarLeft></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class=cellBarLeft></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class=cellBarLeft></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class=cellBarLeft></td>
+                <td></td>
+                <td></td>
+                <td class=cellBarRight></td>
+        </table>
+    </div>
+
+    <div id=TypewriterFrame>
+        <iframe id=TypewriterPaper src="./FramePaper.html"></iframe>
+        <img id=TypewriterMenuIcon src="./resources/icons8-menu-24.png"
+             alt="Menu icon" title="Click to open menu">
+
+        <div id=TypewriterMenu>
+            <div id=TypewriterButtonDiv>
+                <button id=TypewriterExtractBtn type=button>Extract</button>&nbsp;
+                <button id=TypewriterPrintBtn type=button>Print</button>&nbsp;
+                <button id=TypewriterSaveBtn type=button>Save</button>&nbsp;
+                <button id=TypewriterClearBtn type=button>Clear</button>&nbsp;
+                <button id=TypewriterCloseBtn type=button>Close</button>
+            </div>
+            Margin Left <input id=MarginLeft class=rj type=text size=3 maxlength=3>,
+            Columns <input id=Columns class=rj type=text size=3 maxlength=3>,
+            Tab Stops:<br>
+            <input id=TabStops type=text size=80 maxlength=255>
+        </div>
+    </div>
+
+    <div id=RightControlsFrame>
+        <button id=PowerSwitch class="panel">POWER</button>
+        <button id=KeyboardSwitch type=button class="panel">KEYBOARD</button>
+        <button id=ProgramStartBtn type=button class="panel greenButton">PROGRAM<br>START</button>
+        <button id=ImmStopBtn type=button class="panel redButton">IMM<br>STOP</button>
+        <button id=ProgramStopBtn type=button class="panel redButton">PROGRAM<br>STOP</button>
+        <button id=ResetBtn type=button class="panel blueButton">RESET</button>
+        <button id=LoadIARBtn type=button class="panel blueButton">LOAD<br>IAR</button>
+        <button id=ProgramLoadBtn type=button class="panel blueButton">PROGRAM<br>LOAD</button>
+    </div>
+
+</div> <!-- TypewriterContainer -->
+
+<div id=ThrottlingOverlayDiv class=throttlingOverlay>
+    <div class=throttlingCaption>
+        Emulation slowed due to<br>browser hidden-tab throttling
+    </div>
+</div>
+
+</body>
+</html>

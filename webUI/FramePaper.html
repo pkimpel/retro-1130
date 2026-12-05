@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>IBM-1130 Device Frame Paper</title>
+<!--
+/***********************************************************************
+* retro-1130/webUI FramePaper.html
+************************************************************************
+* Copyright (c) 2026, Paul Kimpel.
+* Licensed under the MIT License, see
+*       http://www.opensource.org/licenses/mit-license.php
+************************************************************************
+* IBM-1130 user interface blank page for use with Typewriter, Punch, etc.
+************************************************************************
+* 2026-12-02  P.Kimpel
+*   Original version, from retro-1620 FramePaper.html
+***********************************************************************/
+-->
+<meta name="Author" content="Paul Kimpel">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link id=defaultStyleSheet rel=stylesheet type="text/css" href="Common.css">
+<style id=PaperFrameStyles>
+BODY {
+    padding:            2px;
+    background-color:   white}
+#Paper {
+    margin:             0;
+    font-size:          9pt;
+    line-height:        12pt;
+    white-space:        pre;
+    cursor:             auto}
+</style>
+</head>
+
+<!-- Don't add any additional whitespace to the BODY! -->
+<body id=PaperBody><div id=Paper class=paper></div></body>
+</html>

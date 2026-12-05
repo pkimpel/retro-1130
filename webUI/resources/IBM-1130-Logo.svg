@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="196"
+   height="72"
+   viewBox="0 0 196 72"
+   sodipodi:docname="IBM-1130-Logo.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   inkscape:export-filename="IBM-1130-Logo.png"
+   inkscape:export-xdpi="74.867"
+   inkscape:export-ydpi="74.867"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect5"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="5.0663265"
+     inkscape:cx="97.407855"
+     inkscape:cy="36.022155"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <path
+       style="fill:none;stroke:#22222b;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:none"
+       d="m 15.790534,7.3031219 18.94864,0.1973816 V 64.741188 H 23.883182 l -0.197381,-45.792548 -8.092649,0 z"
+       id="path1"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       style="fill:none;stroke:#22222b;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 49.198388,7.3031219 18.94864,0.1973816 V 64.741188 H 57.291036 L 57.093655,18.94864 h -8.092649 z"
+       id="path2"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       style="fill:none;stroke:#22222b;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="M 87.242699,7.895267 122.57402,7.6978853 122.7714,18.948642 c 1.52617,0.881131 -11.05337,13.224572 -11.05337,13.224572 l 4.63847,0.197382 c 3.75878,0.159948 6.41783,4.317075 6.4149,8.29003 -0.004,5.491302 0.32226,9.697296 0.19738,14.408861 -0.16277,6.14124 -5.34666,9.046015 -7.5005,9.079558 -13.02274,0.202811 -5.17502,0.238377 -19.935551,0.394763 -2.64657,0.02804 -7.119963,-4.661064 -7.303122,-7.697886 -0.608138,-10.083081 0,-10.855991 0,-10.855991 l 10.65861,-0.197383 v 7.303123 L 111.71803,52.898289 V 40.06848 L 98.098691,40.265862 97.901309,32.173213 111.71803,18.948641 98.098691,18.75126 l 0.197382,6.316213 -11.250756,0.197382 z"
+       id="path3"
+       sodipodi:nodetypes="ccccsssssscccccccccccc" />
+    <path
+       style="fill:none;stroke:#22222b;stroke-width:2.41868;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 152.78283,19.158929 13.99582,-0.0034 -5.3e-4,34.128211 h -13.99529 z"
+       id="path4"
+       sodipodi:nodetypes="ccccc" />
+    <path
+       style="fill:none;stroke:#22222b;stroke-width:2.51659;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="M 154.35517,7.9297691 165.4024,7.7351074 c 0,0 4.78223,-0.6433595 8.68172,3.0097256 4.13511,3.873817 3.15652,10.148135 3.15652,10.148135 l -1.9e-4,31.489828 c 0,0 0.30818,6.017178 -2.95913,8.969288 -3.59115,3.244704 -9.07697,3.207109 -9.07697,3.207109 l -11.0459,-0.0027 c 0,0 -5.8799,0.381753 -9.3727,-3.104335 -3.40992,-3.403368 -3.25497,-9.04484 -3.25497,-9.04484 l -0.19721,-32.114639 c 0,0 -0.85727,-6.098507 3.15605,-9.660124 3.38782,-3.0065109 10.06293,-2.9001479 10.06293,-2.9001479 z"
+       id="path5"
+       sodipodi:nodetypes="ccsccsccsccscc" />
+  </g>
+</svg>

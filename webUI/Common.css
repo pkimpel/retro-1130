@@ -1,0 +1,412 @@
+/***********************************************************************
+* retro-1130/webUI Common.css
+************************************************************************
+* Copyright (c) 2026, Paul Kimpel.
+* Licensed under the MIT License, see
+*       http://www.opensource.org/licenses/mit-license.php
+************************************************************************
+* IBM 1130 emulator common style sheet.
+************************************************************************
+* 2026-11-20  P.Kimpel
+*   Original version, from retro-1620 Common.css
+***********************************************************************/
+
+@font-face {
+    font-family: "DejaVuSansMonoBookWeb";
+    font-weight: normal;
+    font-style: normal;
+    src: url("./resources/DejaVuSansMono-webfont.woff") format("woff"),
+         url("./resources/DejaVuSansMono-webfont.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "DejaVuSansMonoBookWeb";
+    font-weight: bold;
+    font-style: normal;
+    src: url("./resources/DejaVuSansMono-Bold-webfont.woff") format("woff"),
+         url("./resources/DejaVuSansMono-Bold-webfont.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "DejaVuSansWeb";
+    font-weight: normal;
+    font-style: normal;
+    src: url("./resources/DejaVuSans-webfont.woff") format("woff"),
+         url("./resources/DejaVuSans-webfont.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "DejaVuSansWeb";
+    font-weight: bold;
+    font-style: normal;
+    src: url("./resources/DejaVuSans-Bold-webfont.woff") format("woff"),
+         url("./resources/DejaVuSans-Bold-webfont.ttf") format("truetype");
+}
+
+HTML {
+    height:             100%;
+    --ibm-blue:         #3576BA;        /* was 718DBD, supposed to be Pantone 116-16 U (#147599), but that's UGLY */
+    --ibm-gray:         #4A4B4D}        /* was 555555, now Pantone 19-3906 TCX */
+
+
+BODY {
+    font-family:        DejaVuSansWeb, sans-serif;
+    font-size:          13px;
+    background-color:   white;
+    color:              black;
+    height:             calc(100% - 16px);
+    margin:             4px;
+    padding:            4px}
+
+BODY.panelBody {
+    position:           relative;
+    font-size:          8pt;
+    margin:             0;
+    padding:            0;
+    user-select:        none;
+    cursor:             default}
+
+BODY.deviceBody {
+    font-size:          7pt;
+    overflow:           hidden;
+    margin:             0;
+    padding:            0;
+    background-color:   #678;
+    color:              white;
+    user-select:        none;
+    cursor:             default}
+
+H1 {
+    margin-top:         2em;
+    margin-bottom:      1em;
+    font-size:          14pt;
+    font-weight:        bold}
+
+H2 {
+    margin-top:         1em;
+    margin-bottom:      1em;
+    font-size:          12pt;
+    font-weight:        bold}
+
+PRE.paper,
+IFRAME.paper {
+    font-family:        DejaVuSansMonoBookWeb, monospace;
+    font-size:          12px;
+    line-height:        120%;
+    color:              black;
+    background-color:   white}
+
+PRE {
+    font-family:        DejaVuSansMonoBookWeb, monospace}
+PRE.paper {
+    margin-top:         0;
+    margin-bottom:      0;
+    font-size:          12px}
+
+INPUT[type=text] {
+    font-family:        DejaVuSansMonoBookWeb, monospace;
+    font-size:          8pt}
+
+DIV.paper {
+    position:           relative;
+    font-family:        DejaVuSansMonoBookWeb, monospace;
+    white-space:        pre;
+    margin-top:         0;
+    margin-bottom:      0;
+    font-size:          12px;
+    line-height:        12pt}
+DIV.printerPaper {
+    font-family:        DejaVuSansMonoBookWeb, monospace;
+    white-space:        pre;
+    margin-top:         0;
+    margin-bottom:      0;
+    font-size:          8pt;
+    line-height:        12pt}           /* 6lpi */
+DIV.topOfForm {
+    position:           relative;
+    break-before:       always;
+    top:                -1px;
+    border-top:         1px dashed black}
+DIV.whiteBar {
+    position:           relative;
+    margin-left:        -6px;
+    margin-right:       -6px;
+    padding-left:       6px;
+    padding-right:      6px;
+    white-space:        pre;
+    background-color:   white}
+DIV.greenBar {
+    position:           relative;
+    margin-left:        -6px;
+    margin-right:       -6px;
+    padding-left:       6px;
+    padding-right:      6px;
+    white-space:        pre;
+    background-color:   #CFC}
+DIV.whiteBar > DIV,
+DIV.greenBar > DIV {
+    position:           relative}
+DIV.overstrikeLine {
+    position:           absolute;
+    top:                0;
+    left:               0}
+
+DIV.caption {
+    position:           absolute;
+    z-index:            1;
+    font-size:          10px;
+    font-weight:        normal;
+    line-height:        100%;
+    text-align:         center}
+
+DIV.panelSurface {
+    position:           relative;
+    background-color:   #246;
+    color:              white}
+
+DIV.throttlingOverlay {
+    position:           fixed;
+    display:            none;
+    width:              100%;
+    height:             100%;
+    z-index:            100;
+    color:              white;
+    background-color:   #00000080}
+DIV.throttlingOverlay DIV.throttlingCaption {
+    position:           absolute;
+    top:                50%;
+    left:               50%;
+    max-width:          calc(90% - 12px);
+    transform:          translate(-50%, -50%);
+    text-align:         center;
+    font-size:          5vh;
+    font-weight:        bold;
+    padding:            8px;
+    border:             2px dotted white}
+
+DIV.panelRegister {
+    position:           absolute;
+    overflow:           hidden;
+    color:              white;
+    font-size:          6px;
+    box-shadow:         6px 6px 8px #333}
+
+DIV.panelDiv {
+    position:           absolute;
+    overflow:           hidden;
+    color:              black;
+    font-size:          6px}
+
+DIV.panelCaption {
+    position:           absolute;
+    z-index:            1;
+    text-align:         center;
+    height:             5px;
+    font-size:          5pt;
+    border-left:        1px solid white;
+    border-right:       1px solid white;
+    border-top:         1px solid white}
+
+DIV.boxCaption {
+    position:           absolute;
+    z-index:            2;
+    width:              100%;
+    top:                -12px;
+    left:               -3px;
+    font-size:          8px;
+    text-align:         center}
+
+DIV.annunciator {
+    position:           absolute;
+    font-family:        DejaVuSansWeb, sans-serif;
+    font-size:          7pt;
+    color:              #00000075;
+    line-height:        100%;
+    text-align:         center}
+DIV.annunciatorLit {
+    color:              #FFEE99}
+
+BUTTON.panel {
+    position:           absolute;
+    font-family:        DejaVuSansWeb, sans-serif;
+    font-size:          9px;
+    font-weight:        bold;
+    line-height:        120%;
+    width:              64px;
+    height:             48px;
+    padding-left:       0;
+    padding-right:      0;
+    border:             none;
+    cursor:             pointer;
+    border-radius:      2px}
+
+BUTTON.device {
+    position:           absolute;
+    font-family:        DejaVuSansWeb, sans-serif;
+    font-size:          7pt;
+    font-weight:        bold;
+    line-height:        120%;
+    width:              56px;
+    height:             42px;
+    padding:            0;
+    cursor:             pointer;
+    border:             1px solid black}
+
+BUTTON.blackBar2::before {
+    position:           absolute;
+    content:            "";
+    left:               0;
+    top:                50%;
+    width:              100%;
+    height:             75%;
+    transform: translate(0, -50%);
+    background-color: transparent;
+    border-top:         2px solid black;
+    border-bottom:      2px solid black}
+
+BUTTON.whiteBar2::before {
+    position:           absolute;
+    content:            "";
+    left:               0;
+    top:                50%;
+    width:              100%;
+    height:             75%;
+    transform: translate(0, -50%);
+    background-color: transparent;
+    border-top:         2px solid white;
+    border-bottom:      2px solid white}
+
+BUTTON.blueButton {
+    color:              white;
+    background-color:   #4192DD}
+BUTTON.blueButtonDown {
+    color:              #CCC;
+    background-color:   #3081CC}
+
+BUTTON.redButton {
+    color:              white;
+    background-color:   #DA381F}
+BUTTON.redButtonDown {
+    color:              #CCC;
+    background-color:   #C9270E}
+
+BUTTON.greenButton {
+    color:              white;
+    background-color:   #195956}
+BUTTON.greenButtonDown {
+    color:              white;
+    background-color:   #084845}
+
+
+BUTTON.whiteLamp {
+    cursor:             none;
+    color:              black;
+    background-color:   #949FAB}
+BUTTON.whiteLit {
+    color:              #FEB;
+    box-shadow:         0 0 5px #FFB, 0 0 10px #FEE}    /* thanks to https://github.com/flagxor/forth1130 for this technique */
+
+BUTTON.greenLamp {
+    cursor:             none;
+    color:              white;
+    background-color:   #24895E}
+BUTTON.greenLit {
+    background-color:   #4D4;                   /* #2E8863; */
+    box-shadow:         0 0 10px #0F0}
+
+BUTTON.redLamp {
+    cursor:             none;
+    color:              white;
+    background-color:   #A02319}
+BUTTON.redLit {
+    background-color:   #F00;
+    box-shadow:         0 0 15px #F00}
+
+BUTTON.yellowLamp {
+    cursor:             none;
+    color:              black;
+    background-color:   #aac059}
+BUTTON.yellowLit {
+    background-color:   #EE0;
+    box-shadow:         0 0 10px #FF0}
+
+/* SimpleToggleSwitch styles */
+DIV.outerToggleControl {
+    position:           relative;
+    top:                50%;
+    width:              fit-content;
+    height:             20px;
+    transform:          translate(0, -50%);
+    font-weight:        bold;
+    color:              black;
+    background-color:   transparent}
+DIV.outerToggleControl .simpleToggleSwitch {
+    /* position:           absolute; */
+    /* left:               0; */
+    top:                50%;
+    transform:          translate(0, -50%)}
+DIV.outerToggleControl .simpleToggleCaption {
+    position:           absolute;
+    left:               21px;
+    top:                50%;
+    transform:          translate(0, -50%);
+    line-height:        100%}
+
+LABEL.simpleToggleSwitch {
+    display:            block;
+    position:           relative;
+    height:             calc(100% - 2px);       /* just 100% ?? */
+    cursor:             pointer;
+    /* font-size:          8px; */
+    user-select:        none}
+LABEL.simpleToggleSwitch input {
+    position:           absolute;
+    opacity:            0;
+    cursor:             pointer;
+    height:             0;
+    width:              0}
+LABEL.simpleToggleSwitch input:checked ~ .simpleToggleControl {
+    background-image:   linear-gradient(#555, black);
+    transition:         background 0.15s linear}
+LABEL.simpleToggleSwitch input:checked ~ .simpleToggleControl:after {
+    top:                1px}
+LABEL.simpleToggleSwitch .simpleToggleControl {
+    position:           relative;
+    display:            inline-block;
+    top:                -1px;
+    left:               0;
+    width:              11px;
+    height:             100%;
+    border:             1px solid #666;
+    border-radius:      6px;
+    background-image:   linear-gradient(black, #555);
+    transition:         background 0.1s linear}
+LABEL.simpleToggleSwitch .simpleToggleControl:after {
+    content:            "";
+    position:           absolute;
+    left:               0;
+    top:                calc(100% - 12px);
+    width:              9px;
+    height:             9px;
+    border:             1px solid black;
+    border-radius:      50%;
+    background-color:   white;
+    transition:         top 0.1s ease-in}
+
+.bold {
+    font-weight:        bold}
+.center {
+    text-align:         center}
+.rj {
+    text-align:         right}
+.data {
+    font-family:        DejaVuSansMonoBookWeb, monospace}
+.ibmBlue {
+    background-color:   var(--ibm-blue)}
+.ibmGray {
+    background-color:   var(--ibm-gray)}
+.number {
+    font-family:        DejaVuSansMonoBookWeb, monospace;
+    text-align:         right}
+.nowrap {
+    white-space:        nowrap}

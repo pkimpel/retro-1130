@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>retro-1130 Emulator</title>
+<!--
+/***********************************************************************
+* retro-1130/webUI 1130.html
+************************************************************************
+* Copyright (c) 2022, Paul Kimpel.
+* Licensed under the MIT License, see
+*       http://www.opensource.org/licenses/mit-license.php
+************************************************************************
+* IBM 1130 emulator home page.
+************************************************************************
+* 2026-11-20  P.Kimpel
+*   Original version, from retro-1620 webUI/1620.html.
+***********************************************************************/
+-->
+<meta name="Author" content="Paul Kimpel">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link id=defaultStyleSheet rel=stylesheet type="text/css" href="Common.css">
+<link id=homeStyleSheet rel=stylesheet type="text/css" href="1130.css">
+
+<script type=module src="./1130.js"></script>
+
+</head>
+
+<body>
+
+<div id=UnderConstruction
+        style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-45deg); z-index:20; text-align:center; color:red; font-size:80px; font-weight:bold; opacity:0.5; pointer-events:none">
+    UNDER CONSTRUCTION
+</div>
+
+<div id=VersionDiv>
+    <img id=Retro1130Logo src="./resources/retro-1130-Logo.png" alt="retro-1130 Logo">
+    <div id=EmulatorVersion>?.??</div>
+</div>
+<h1>IBM 1130 Emulator</h1>
+<hr>
+<table id=InfoTable>
+<tr>
+    <td><a href="https://github.com/pkimpel/retro-1130/" target="_blank">
+        Open-Source Project</a>
+    <td id=StatusMsg>
+    <td class=rj><!-- a href="http://retro-emulation.blogspot.com/"
+        target="_blank">Project Blog</a -->
+<tr>
+    <td><a href="https://github.com/pkimpel/retro-1130/wiki/" target="_blank">
+        Project Wiki</a>
+    <td>&nbsp;
+    <td>&nbsp;
+</table>
+
+<div id=CenteredBody>
+    <img id=IBM1130Image src="./resources/IBM-1130-System-TNMOC-IMG_8107.jpg"
+         title="IBM 1130 Computer System at TNMOC, Bletchley Park, UK"
+         alt="IBM 1130 Computer System">
+    <br>
+    <button id=StartUpBtn DISABLED title="Click to start the emulator">
+        Start the Emulator
+    </button>
+    &nbsp;&nbsp;&nbsp;
+    <button id=ConfigureBtn DISABLED title="Click to configure the system">
+        Configure System
+    </button>
+
+    <div id=ConfigMsg>&nbsp;</div>
+
+    <div id=PageFooter>
+        <i>Caution: Closing this window, minimizing it, or placing the page on a non-active tab may cause the emulator to run very slowly.</i>
+    </div>
+</div>
+
+<a id=PhotoCredit href="https://www.tnmoc.org/ibm1130"
+   target="_blank">Photo Credit</a>
+
+<div id=ThrottlingOverlayDiv class=throttlingOverlay>
+    <div class=throttlingCaption>
+        Emulation slowed due to<br>browser hidden-tab throttling
+    </div>
+</div>
+
+</body>
+</html>
