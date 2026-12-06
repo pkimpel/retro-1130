@@ -82,7 +82,7 @@
                 <td class="lampCell lampGray"></td>
                 <td class="lampCell lampGray"></td>
             <tr>
-                <td class="lampCell" colspan=35></td>
+                <td class="lampCell lampRowSpacer" colspan=35></td>
             <tr>
                 <td class="lampLabel">STORAGE<br>ADDRESS
                 <td class="lampCell lampGray lampHidden"    ><span id=MR0></td></span>
@@ -120,7 +120,7 @@
                 <td class="lampCell lampGray"></td>
                 <td class="lampCell lampGray"></td>
             <tr>
-                <td class="lampCell" colspan=35></td>
+                <td class="lampCell lampRowSpacer" colspan=35></td>
             <tr>
                 <td class="lampLabel">STORAGE<br>BUFFER
                 <td class="lampCell lampGray"               ><span id=BR0>0</span>
@@ -158,7 +158,7 @@
                 <td class="lampCell lampGray"></td>
                 <td class="lampCell lampGray"></td>
             <tr>
-                <td class="lampCell" colspan=35></td>
+                <td class="lampCell lampRowSpacer" colspan=35></td>
             <tr>
                 <td class="lampLabel">ARITHMETIC<br>FACTOR
                 <td class="lampCell lampGray"               ><span id=DR0>0</span>
@@ -196,7 +196,7 @@
                 <td class="lampCell lampGray"               ><span id=IL5>5</span>
                 <td class="lampCell lampGray"></td>
             <tr>
-                <td class="lampCell" colspan=35></td>
+                <td class="lampCell lampRowSpacer" colspan=35></td>
             <tr>
                 <td class="lampLabel">ACCUMULATOR
                 <td class="lampCell lampGray"               ><span id=AR0>0</span>
@@ -234,7 +234,7 @@
                 <td class="lampCell lampGray"               ><span id=CC5>1</span>
                 <td class="lampCell lampGray"></td>
             <tr>
-                <td class="lampCell" colspan=35></td>
+                <td class="lampCell lampRowSpacer" colspan=35></td>
             <tr>
                 <td class="lampLabel">ACCUMULATOR<br>EXTENSION
                 <td class="lampCell lampGray"               ><span id=QR0>0</span>
@@ -282,7 +282,7 @@
 
 <div id=TypewriterContainer>
     <div id=LeftControlsFrame>
-        <button id=AlarmSwitch class="panel">ALARM</button>
+        <div id=AlarmSwitch>ALARM</div>
         <button id=Spare1Lamp type=button class="panel whiteLamp blackBar2"></button>
         <button id=DiskUnlockLamp type=button class="panel whiteLamp blackBar2">DISK<br>UNLOCK</button>
         <button id=FileReadyLamp type=button class="panel greenLamp whiteBar2">FILE<br>READY</button>
@@ -355,8 +355,8 @@
     </div>
 
     <div id=RightControlsFrame>
-        <button id=PowerSwitch class="panel">POWER</button>
-        <button id=KeyboardSwitch type=button class="panel">KEYBOARD</button>
+        <div id=PowerSwitch title="DOUBLE-click to shut down the emulator"></div>
+        <div id=KeyboardSwitch></div>
         <button id=ProgramStartBtn type=button class="panel greenButton">PROGRAM<br>START</button>
         <button id=ImmStopBtn type=button class="panel redButton">IMM<br>STOP</button>
         <button id=ProgramStopBtn type=button class="panel redButton">PROGRAM<br>STOP</button>

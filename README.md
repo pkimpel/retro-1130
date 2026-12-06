@@ -1,7 +1,5 @@
 # retro-1130
 
-## _U N D E R   C O N S T R U C T I O N_
-
 _Web-based emulator and operating environment for the IBM 1130 computer system._
 
 The IBM 1130 was a mid-1960s transistorized, binary, 16-bit, magnetic-core memory computer system designed primarily as an inexpensive solution for scientific, engineering, and educational applications. The same architecture was the basis for the IBM 1800 process-control computer system. The 1130 was initially released in 1965 and continued to be used into the 1970s. A total of about 10,000 systems were produced.

@@ -22,22 +22,13 @@ class SimpleToggleSwitch {
     static controlClass = "simpleToggleControl";
     static captionClass = "simpleToggleCaption";
 
-    /**********
-    <div class=outerToggleControl>
-        <label class="simpleToggleSwitch">
-            <input id=DiskCompareDisableSwitch type="checkbox">
-            <span class="simpleToggleControl"></span>
-        </label>
-        <label class=simpleToggleCaption for=DiskCompareDisableSwitch>COMPARE DISABLE</label>
-    </div>
-    **********/
-
 
     constructor(parent, doc, id, caption="") {
         /* Parameters:
             parent      the DOM container element for this switch object.
             doc         the DOM object.
-            id          the DOM id for the lamp object */
+            id          the DOM id for the lamp object
+            caption     optional caption element */
 
         this.state = 0;                     // current switch state, 0=off
 

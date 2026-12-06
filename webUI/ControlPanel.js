@@ -24,8 +24,9 @@ import {openPopup} from "./PopupUtil.js";
 import {ColoredLamp} from "./ColoredLamp.js";
 import {PanelLamp} from "./PanelLamp.js";
 import {PanelRegister} from "./PanelRegister.js";
-////import {MARSelectorKnob} from "./MARSelectorKnob.js";
+import {ConsoleModeSwitch} from "./ConsoleModeSwitch.js";
 import {PanelButton} from "./PanelButton.js";
+import {ConsoleToggleSwitch} from "./ConsoleToggleSwitch.js";
 import {SimpleToggleSwitch} from "./SimpleToggleSwitch.js";
 
 class ControlPanel {
@@ -37,10 +38,8 @@ class ControlPanel {
     static lampFreezeThreshold = FlipFlop.lampPersistence*2;
     static offSwitchImage = "./resources/ToggleLargeDown.png";
     static onSwitchImage = "./resources/ToggleLargeUp.png";
-    static powerBtnOnImage = "./resources/PowerSwitchOn.png";
-    static powerBtnOffImage = "./resources/PowerSwitchOff.png";
-    static windowHeight = 658;          // window innerHeight, pixels
-    static windowWidth = 1516;          // window innerWidth, pixels
+    static windowHeight = 582;          // window innerHeight, pixels
+    static windowWidth = 1100;          // window innerWidth, pixels
 
     // Public instance properties
 
@@ -70,7 +69,7 @@ class ControlPanel {
         this.systemShutdown = context.systemShutdown;
 
         this.boundUpdatePanel = this.updatePanel.bind(this);
-        this.boundMARSelectorChange = this.marSelectorChange.bind(this);
+        this.boundModeSwitchChange = this.modeSwitchChange.bind(this);
         this.boundBeforeUnload = this.beforeUnload.bind(this);
         this.boundChangeVisibility = this.changeVisibility.bind(this);
         this.boundControlSwitchClick = this.controlSwitchClick.bind(this);
@@ -180,6 +179,11 @@ class ControlPanel {
         this.DIFF =  new PanelLamp(this.doc, "DI");
         this.CPFF =  new PanelLamp(this.doc, "CP");
 
+        // Console Toggle switches.
+        this.alarmSwitch = new ConsoleToggleSwitch(this.doc, "AlarmSwitch", "ALARM", "ON", "OFF");
+        this.powerSwitch = new ConsoleToggleSwitch(this.doc, "PowerSwitch", "POWER", "ON", "OFF");
+        this.keyboardSwitch = new ConsoleToggleSwitch(this.doc, "KeyboardSwitch", "KEYBOARD", "CONSOLE", "KEYBOARD");
+
         // Console Status lamps.
         this.spare1Lamp = new ColoredLamp(this.doc, "Spare1Lamp", "whiteLampLit");
         this.diskUnlockLamp = new ColoredLamp(this.doc, "DiskUnlockLamp", "whiteLampLit");
@@ -205,74 +209,38 @@ class ControlPanel {
             this.entrySwitches[i] = new SimpleToggleSwitch(switchCells[i], this.doc, `EntrySwitch_${i}`);
         }
 
-
-        // Console switches.
-        //      AlarmSwitch
-        //      PowerSwitch
-        //      KeyboardSwitch
-
-
-        /***********
-        // MAR Selector Switch
-        let marCaptions = [
-                "OR-1", "OR-2", "OR-3", "OR-4", "OR-5", "CR-1",
-                "PR-1", "PR-2", "IR-1", "IR-2", "IR-3", "IR-4"];
-        let marPositions = [];
-        for (let a=0; a<360; a+=30) {
-            marPositions.push((a+315)%360);
+        // Console Mode Switch
+        const modeCaptions = [
+                "SS", "SMC", "INT<br>RUN", "RUN", "SI", "DISP", "LOAD"];
+        const modePositions = [];
+        for (let a=-120; a<=120; a+=40) {
+            modePositions.push(a);
         }
 
-        p.marSelectorKnob = this.config.getNode("ControlPanel.MARSelSW");
-        this.marSelectorKnob = new MARSelectorKnob(this.$$("MARSelectorDiv"),
-                "MARSelectorCupDiv", p.marSelectorKnob, marPositions, marCaptions);
-        **********/
+        //p.modeSwitch = this.config.getNode("ControlPanel.ModeSwitch");
+        this.modeSwitch = new ConsoleModeSwitch(this.$$("ModeSwitchDiv"),
+                "ModeSwitch", 3, modePositions, modeCaptions);
 
-
-        /**********
-        // Operator Control Panel Buttons & Lamps
-        panel = this.$$("IndicatorButtonPanel");
-        this.powerOnLamp = new ColoredLamp(panel, null, null, "PowerOnLamp", "POWER<br>ON", "panel greenLamp", "panel greenLamp greenLit");
-        this.powerReadyLamp = new ColoredLamp(panel, null, null, "PowerReadyLamp", "POWER<br>READY", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.thermalLamp = new ColoredLamp(panel, null, null, "ThermalLamp", "THERMAL", "panel orangeLamp", "panel orangeLamp orangeLit");
-        this.writeInterlockLamp = new ColoredLamp(panel, null, null, "WriteInterlockLamp", "WRITE<br>INTERLOCK", "panel orangeLamp", "panel orangeLamp orangeLit");
-        this.readInterlockLamp = new ColoredLamp(panel, null, null, "ReadInterlockLamp", "READ<br>INTERLOCK", "panel orangeLamp", "panel orangeLamp orangeLit");
-        this.saveLamp = new ColoredLamp(panel, null, null, "SaveLamp", "SAVE", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.twprSelectLamp = new ColoredLamp(panel, null, null, "TypewriterSelectLamp", "TWPR<br>SELECT", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.RFE1Lamp = new ColoredLamp(panel, null, null, "RFE1Lamp", "&nbsp;", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.RFE2Lamp = new ColoredLamp(panel, null, null, "RFE2Lamp", "&nbsp;", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.RFE3Lamp = new ColoredLamp(panel, null, null, "RFE3Lamp", "&nbsp;", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.automaticLamp = new ColoredLamp(panel, null, null, "AutomaticLamp", "AUTOMATIC", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.manualLamp = new ColoredLamp(panel, null, null, "ManualLamp", "MANUAL", "panel whiteLamp", "panel whiteLamp whiteLit");
-        this.checkStopLamp = new ColoredLamp(panel, null, null, "CheckStopLamp", "CHECK<br>STOP", "panel orangeLamp", "panel orangeLamp orangeLit");
-        **********/
 
         this.$$("EmulatorVersion").textContent = Version.retro1130Version;
         window.document.addEventListener("visibilitychange", this.boundChangeVisibility);
         this.window.addEventListener("beforeunload", this.boundBeforeUnload);
         this.window.addEventListener("unload", this.boundPanelUnload);
+        this.powerSwitch.removeClickEvent();
+        this.powerSwitch.addEventListener("dblclick", this.boundShutDown);
         ////this.$$("OperatorContainer").addEventListener("click", this.boundControlSwitchClick);
-        ////this.powerBtn.addEventListener("dblclick", this.boundControlSwitchClick);
-        ////this.marSelectorKnob.setChangeListener(this.boundMARSelectorChange);
+        ////this.modeSwitch.setChangeListener(this.boundModeSwitchChange);
         ////this.$$("EmergencyOffSwitch").addEventListener("dblclick", this.boundEmergencyOffClick);
         this.$$("IBMLogo").addEventListener("dblclick", this.boundOpenDebugPanel);
 
-        /**********
         // Power up and initialize the system.
-        this.powerOnLamp.set(0);
-        this.powerReadyLamp.set(0);
         this.window.setTimeout(() => {
-            this.powerBtn.src = ControlPanel.powerBtnOnImage;
-            p.powerUp();
-            this.$$("PowerOnLampFX").classList.add("powerUp");
+            this.powerSwitch.set(1)
+            //p.powerUp();
             this.window.setTimeout(() => {      // wait for the DC power supplies...
-                p.gatePOWER_READY.value = 1;
-                this.$$("PowerOnLampFX").classList.remove("powerUp");
-                this.powerOnLamp.set(1);
-                this.powerReadyLamp.set(1);
                 this.intervalToken = this.window.setTimeout(this.boundUpdatePanel, ControlPanel.displayRefreshPeriod);
-            }, 4000);
-        }, 500);
-        **********/
+            }, 1500);
+        }, 1000);
 
         // Recalculate scaling and offsets after initial window resize.
         this.config.restoreWindowGeometry(this.window,
@@ -551,12 +519,14 @@ class ControlPanel {
         /**********
         const p = this.context.processor;
 
-        if (e.tagName == "IMG" && e.parentElement.id.endsWith("Switch")) {
-            e = e.parentElement;        // adjust for clicking image of ToggleSwitch objects
-        }
+        ////if (e.tagName == "IMG" && e.parentElement.id.endsWith("Switch")) {
+        ////    e = e.parentElement;        // adjust for clicking image of ToggleSwitch objects
+        ////}
+        **********/
 
         switch (e.id) {
-        case "PowerBtn":
+        /**********
+        case "PowerSwitch":
             if (ev.type == "dblclick") {
                 this.shutDown();
             }
@@ -646,16 +616,15 @@ class ControlPanel {
             this.config.putNode("ControlPanel.Program4SW", this.program4Switch.state);
             p.program4Switch = this.program4Switch.state;
             break;
-        }
-
         **********/
+        }
     }
 
     /**************************************/
-    marSelectorChange(position) {
+    modeSwitchChange(position) {
         /* Handler for changes in the MARS Selector knob position */
 
-        this.context.processor.marSelectorKnob = position;
+        this.context.processor.modeSwitch = position;
         this.config.putNode("ControlPanel.MARSelSW", position);
     }
 
@@ -745,15 +714,11 @@ class ControlPanel {
             this.intervalToken = 0;
         }
 
-        ////this.powerBtn.src = ControlPanel.powerBtnOffImage;
-        ////this.powerReadyLamp.set(0);
-        ////this.powerOnLamp.set(0);
-        ////this.$$("PowerOnLampFX").classList.add("powerDown");
+        this.powerSwitch.set(0);
         this.window.setTimeout(() => {
-            ////this.$$("PowerOnLampFX").classList.remove("powerDown");
+            this.powerSwitch.removeEventListener("dblclick", this.boundShutDown);
             ////this.$$("OperatorContainer").removeEventListener("click", this.boundControlSwitchClick);
-            ////this.powerBtn.removeEventListener("dblclick", this.boundControlSwitchClick);
-            ////this.marSelectorKnob.removeChangeListener(this.boundMARSelectorChange);
+            ////this.modeSwitch.removeChangeListener(this.boundModeSwitchChange);
             ////this.$$("EmergencyOffSwitch").removeEventListener("dblclick", this.boundEmergencyOffClick);
             ////this.$$("AlarmSound").pause();
             this.$$("IBMLogo").removeEventListener("dblClick", this.boundOpenDebugPanel);
@@ -765,6 +730,6 @@ class ControlPanel {
             this.window.setTimeout(() => {
                 this.window.close();
             }, 500);
-        }, 2000);
+        }, 1500);
     }
 } // class ControlPanel

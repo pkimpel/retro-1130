@@ -19,7 +19,7 @@ $RECYCLE.BIN/
 .DS_Store
 
 # Project-specific files
-/*.tws                  # TextPad Workspace files
-/*.vbs                  # VBScript (obsolete)
-/*.wsf                  # Windows Script Host (obsolete)
-*.tws
+*.tws                   # TextPad Workspace files
+*.vbs                   # VBScript (obsolete)
+*.wsf                   # Windows Script Host (obsolete)
+/*.tws

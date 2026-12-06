@@ -46,8 +46,9 @@
 HTML {
     height:             100%;
     --ibm-blue:         #3576BA;        /* was 718DBD, supposed to be Pantone 116-16 U (#147599), but that's UGLY */
-    --ibm-gray:         #4A4B4D}        /* was 555555, now Pantone 19-3906 TCX */
-
+    --ibm-gray:         #4A4B4D;        /* was 555555, now Pantone 19-3906 TCX */
+    --off-white:        #F7F7E9;
+    --panel-black:      #222}
 
 BODY {
     font-family:        DejaVuSansWeb, sans-serif;
@@ -278,54 +279,64 @@ BUTTON.whiteBar2::before {
 
 BUTTON.blueButton {
     color:              white;
-    background-color:   #4192DD}
+    background-color:   #4192DD;
+    box-shadow:         2px 2px 4px black}
 BUTTON.blueButtonDown {
     color:              #CCC;
-    background-color:   #3081CC}
+    background-color:   #3081CC;
+    box-shadow:         none}
 
 BUTTON.redButton {
     color:              white;
-    background-color:   #DA381F}
+    background-color:   #DA381F;
+    box-shadow:         2px 2px 4px black}
 BUTTON.redButtonDown {
     color:              #CCC;
-    background-color:   #C9270E}
+    background-color:   #C9270E;
+    box-shadow:         none}
 
 BUTTON.greenButton {
     color:              white;
-    background-color:   #195956}
+    background-color:   #195956;
+    box-shadow:         2px 2px 4px black}
 BUTTON.greenButtonDown {
     color:              white;
-    background-color:   #084845}
+    background-color:   #084845;
+    box-shadow:         none}
 
 
 BUTTON.whiteLamp {
-    cursor:             none;
+    cursor:             default;
     color:              black;
-    background-color:   #949FAB}
+    background-color:   #949FAB;
+    box-shadow:         2px 2px 4px black}
 BUTTON.whiteLit {
     color:              #FEB;
     box-shadow:         0 0 5px #FFB, 0 0 10px #FEE}    /* thanks to https://github.com/flagxor/forth1130 for this technique */
 
 BUTTON.greenLamp {
-    cursor:             none;
+    cursor:             default;
     color:              white;
-    background-color:   #24895E}
+    background-color:   #24895E;
+    box-shadow:         2px 2px 4px black}
 BUTTON.greenLit {
     background-color:   #4D4;                   /* #2E8863; */
     box-shadow:         0 0 10px #0F0}
 
 BUTTON.redLamp {
-    cursor:             none;
+    cursor:             default;
     color:              white;
-    background-color:   #A02319}
+    background-color:   #A02319;
+    box-shadow:         2px 2px 4px black}
 BUTTON.redLit {
     background-color:   #F00;
     box-shadow:         0 0 15px #F00}
 
 BUTTON.yellowLamp {
-    cursor:             none;
+    cursor:             default;
     color:              black;
-    background-color:   #aac059}
+    background-color:   #aac059;
+    box-shadow:         2px 2px 4px black}
 BUTTON.yellowLit {
     background-color:   #EE0;
     box-shadow:         0 0 10px #FF0}
@@ -357,7 +368,6 @@ LABEL.simpleToggleSwitch {
     position:           relative;
     height:             calc(100% - 2px);       /* just 100% ?? */
     cursor:             pointer;
-    /* font-size:          8px; */
     user-select:        none}
 LABEL.simpleToggleSwitch input {
     position:           absolute;
@@ -393,6 +403,68 @@ LABEL.simpleToggleSwitch .simpleToggleControl:after {
     background-color:   white;
     transition:         top 0.1s ease-in}
 
+/* ConsoleToggleSwitch styles */
+DIV.consoleToggleSwitch {
+    position:           absolute;
+    width:              64px;
+    height:             48px;
+    background-color:   white;
+    overflow:           visible;
+    border:             1px solid black}
+DIV.consoleToggleSwitchSlot {
+    position:           absolute;
+    top:                50%;
+    left:               50%;
+    width:              12px;
+    height:             70%;
+    background-color:   black;
+    transform:          translate(-50%, -50%);
+    border-radius:      6px}
+DIV.consoleToggleSwitchToggle {
+    position:           absolute;
+    left:               50%;
+    top:                75%;    /* down position, up=25% */
+    width:              110%;
+    height:             24px;
+    background-color:   white;
+    cursor:             pointer;
+    border-radius:      4px;
+    border:             1px solid gray;
+    transform:          translate(-50%, -50%);
+    transition:         top 50ms ease-in;
+    box-shadow:         8px 8px 12px var(--panel-black)}
+DIV.consoleToggleSwitchToggle.consoleToggleSwitchOn {
+    top:                25%}
+DIV.consoleToggleSwitchToggle .consoleToggleCaption {
+    position:           absolute;
+    top:                50%;
+    left:               50%;
+    transform:          translate(-50%, -50%);
+    text-align:         center;
+    font-size:          9px;
+    font-weight:        bold;
+    color:              black;
+    user-select:        none}
+DIV.consoleToggleSwitchToggle .consoleToggleTopCaption {
+    position:           absolute;
+    top:                -2px;
+    left:               1px;
+    text-align:         left;
+    font-size:          8px;
+    font-weight:        normal;
+    color:              black;
+    user-select:        none}
+DIV.consoleToggleSwitchToggle .consoleToggleBottomCaption {
+    position:           absolute;
+    bottom:             -2px;
+    right:              1px;
+    text-align:         right;
+    font-size:          7px;
+    font-weight:        normal;
+    color:              black;
+    user-select:        none}
+
+/* General styles */
 .bold {
     font-weight:        bold}
 .center {
