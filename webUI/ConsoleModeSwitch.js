@@ -25,6 +25,7 @@ class ConsoleModeSwitch {
     static tipLength = ConsoleModeSwitch.knobWidth/2 + 0.625;   // arbitrary units
     static baseAngle = 60*ConsoleModeSwitch.degrees/2;
     static tipAngle = 8*ConsoleModeSwitch.degrees/2;
+    static stepPeriod = 150;                                    // knob step period, ms
 
 
     constructor(parent, id, initial, positions, captions) {
@@ -208,7 +209,7 @@ class ConsoleModeSwitch {
         const nextStep = () => {
             this.set(this.position+this.direction);
             if (this.position != newPos) {
-                setTimeout(nextStep, 100);
+                setTimeout(nextStep, ConsoleModeSwitch.stepPeriod);
              } else {
                if (this.changeListener) {
                     this.changeListener(this.position);

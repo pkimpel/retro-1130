@@ -21,6 +21,7 @@
 
 export {SystemConfig};
 
+import {Envir} from "../emulator/Envir.js";
 ////import {DiskStorage} from "./DiskStorage.js";
 import {openPopup} from "./PopupUtil.js";
 
@@ -36,25 +37,16 @@ class SystemConfig {
     static defaultConfig = {
         configName: "Default",
         version: SystemConfig.configVersion,
-        memorySize: 40000,              // digits
-        indexRegisters: 0,
-        floatingPoint: 0,
-        binaryCapabilities: 0,
+        model: "3D",
         persistentWindows: 0,
         multiScreen: 0,
 
         ControlPanel: {
-            Program1SW: 0,              // Program Switches 0/1
-            Program2SW: 0,
-            Program3SW: 0,
-            Program4SW: 0,
-            DiskStopSW: 0,
-            ParityStopSW: 0,
-            IOStopSW: 0,
-            OflowStopSW: 0,
-            MARSelSW: 0,                // 0-relative knob position
-            RegisterView: 0,            // display RegisterView panel
-            AuxCEPanelView: 0           // display AuxCEPanel
+            alarmSwitch: 0,
+            keyboardSwitch: 0,
+            modeSwitch: 3,              // 0-relative knob position
+            dataEntrySwitchMask: 0,     // mask of data entry switch settings
+
         },
 
         Typewriter: {
@@ -65,7 +57,6 @@ class SystemConfig {
 
         Card: {
             hasCard: 1,
-            selectStop: 1,
             cpmRead: 500,
             cpmPunch: 250,
             stackerPunch: 10000
@@ -96,12 +87,6 @@ class SystemConfig {
 
         Disk: {
             hasDisk: 0,
-            module: [
-                {exists: 0, started: 0, enabled: 0, imageName: null},
-                {exists: 0, started: 0, enabled: 0, imageName: null},
-                {exists: 0, started: 0, enabled: 0, imageName: null},
-                {exists: 0, started: 0, enabled: 0, imageName: null}
-            ]
         },
 
         WindowConfig: {
@@ -169,7 +154,7 @@ class SystemConfig {
         /* Creates and initializes a new configuration data object and stores it in
         localStorage */
 
-        this.configData = SystemConfig.defaultConfig;
+        this.configData = structuredClone(SystemConfig.defaultConfig);
         this.flushHandler();
     }
 
@@ -222,42 +207,19 @@ class SystemConfig {
             this.createConfigData();
         }
 
+        //// ***** TEMP ***** Recreate config if it contains property memorySize ////
+        if ("memorySize" in this.configData) {
+            this.createConfigData();
+        }
+        //// ***** END TEMP ***** ////
+
         // Apply structural updates if necessary.
         if (SystemConfig.configVersion != this.configData.version) {
             // Reserved for future use
         }
 
         // Delete/modify obsolete configuration properties.
-        if ("units" in this.configData.Disk) {                  // renamed 2023-06-10
-            this.configData.Disk.module = this.configData.Disk.units;
-            delete this.configData.Disk.units;
-            this.flush();
-        }
-        if ("compareDisable" in this.configData.Disk) {         // removed 2023-06-25
-            delete this.configData.Disk.compareDisable;
-            this.flush();
-        }
-        if ("carriageControl" in this.configData.Printer) {     // changed 2023-07-14
-            const cc = this.configData.Printer.carriageControl;
-            if (Array.isArray(cc.skipChannel)) {
-               if (cc.skipChannel.length == 1 && cc.skipChannel[0] == 1) {
-                   delete cc.skipChannel;
-                   cc.formLength = 0;
-                   cc.channelSpecs = {"1": 0b111111111111};     // all channels at top-of-form
-                   this.flush();
-               }
-            }
-        }
-        if ("visibleCarriage" in this.configData) {
-            delete this.configData.visibleCarriage;             // initially misplaced
-            this.flush();
-        }
-        if ("DebugView" in this.configData.ControlPanel) {      // redesigned 2023-12-16
-            this.configData.ControlPanel.RegisterView = this.configData.ControlPanel.DebugView;
-            this.configData.ControlPanel.AuxCEPanelView = this.configData.ControlPanel.DebugView;
-            delete this.configData.ControlPanel.DebugView;
-            this.flush();
-        }
+            // Reserved for future use
 
         // Preserve the exsiting LinePrinter channelSpecs so they don't get merged with the default.
         const channelSpecs = Object.assign({}, this.configData?.Printer?.carriageControl?.channelSpecs);
@@ -788,10 +750,7 @@ class SystemConfig {
         let y;                          // scratch
 
         // System Properties
-        this.setListValue("SystemMemorySize", cd.memorySize.toString());
-        this.$$("SystemIndexRegisters").checked = cd.indexRegisters;
-        this.$$("SystemFloatingPoint").checked = cd.floatingPoint;
-        this.$$("SystemBinaryCaps").checked = cd.binaryCapabilities;
+        this.setListValue("SystemModel", cd.model);
         this.$$("SystemPersistentWin").checked = cd.persistentWindows;
         this.$$("SystemMultiScreen").checked = cd.multiScreen;
         this.$$("SystemMultiScreen").disabled = !cd.persistentWindows;
@@ -801,6 +760,8 @@ class SystemConfig {
         this.$$("MarginRight").textContent = y = cd.Typewriter.marginRight;
         this.$$("Columns").textContent = (y-x);
         this.$$("TabStops").textContent = cd.Typewriter.tabs;
+
+        /**********
 
         // Card Reader/Punch
         this.setListValue("CardSpeed", cd.Card.cpmRead);
@@ -846,6 +807,8 @@ class SystemConfig {
             this.$$(`Disk${x}Enabled`).disabled = !cd.Disk.module[0].exists;
         }
 
+        **********/
+
         this.$$("MessageArea").textContent = "1130 System Configuration loaded.";
         this.window.focus();
     }
@@ -860,6 +823,8 @@ class SystemConfig {
         case "SystemPersistentWin":
             this.$$("SystemMultiScreen").disabled = !ev.target.checked;
             break;
+
+        /**********
         case "CardSpeed":
             this.$$("CardPunchStackerLimit").disabled = ev.target.selectedIndex <= 0;
             break;
@@ -891,6 +856,7 @@ class SystemConfig {
                 this.$$(`Disk${x}Enabled`).disabled = !ev.target.checked;
             }
             break;
+        **********/
         }
     }
 
@@ -917,19 +883,17 @@ class SystemConfig {
         }
 
         // System Properties
-        e = this.$$("SystemMemorySize");
-        x = parseInt(e.options[e.selectedIndex].value, 10);
-        cd.memorySize = (isNaN(x) ? 20000 : x);
+        e = this.$$("SystemModel");
+        cd.model = e.options[e.selectedIndex].value;
 
-        cd.indexRegisters =     (this.$$("SystemIndexRegisters").checked ? 1 : 0);
-        cd.floatingPoint =      (this.$$("SystemFloatingPoint").checked ? 1 : 0);
-        cd.binaryCapabilities = (this.$$("SystemBinaryCaps").checked ? 1 : 0);
         cd.persistentWindows =  (this.$$("SystemPersistentWin").checked ? 1 : 0);
         this.$$("SystemMultiScreen").enabled = !cd.persistentWindows;
         cd.multiScreen =        (this.$$("SystemMultiScreen").checked ? 1 : 0);
 
         // Typewriter
             // (nothing to do here -- settings changed on device)
+
+        /**********
 
         // Card Reader/Punch
         e = this.$$("CardSpeed");
@@ -1008,6 +972,8 @@ class SystemConfig {
             cd.Disk.module[x].started = (this.$$(`Disk${x}Started`).checked ? 1 : 0);
             cd.Disk.module[x].enabled = (this.$$(`Disk${x}Enabled`).checked ? 1 : 0);
         }
+
+        **********/
 
         this.determineWindowConfigMode().then((msg) => {
             this.flushHandler();        // store the configuration

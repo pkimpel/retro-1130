@@ -54,6 +54,8 @@ class ControlPanel {
     lastInstructionCount = 0;           // prior total instruction count (for average)
     lastRunTime = 0;                    // prior total run time (for average), ms
     slowdownStartStamp = 0;             // timestamp when the current tab throttling occurred
+    statsView = 0;                      // visibility of run-time statistics
+
 
     /**************************************/
     constructor(context) {
@@ -68,15 +70,16 @@ class ControlPanel {
         this.config = context.config;
         this.systemShutdown = context.systemShutdown;
 
-        this.boundUpdatePanel = this.updatePanel.bind(this);
-        this.boundModeSwitchChange = this.modeSwitchChange.bind(this);
         this.boundBeforeUnload = this.beforeUnload.bind(this);
         this.boundChangeVisibility = this.changeVisibility.bind(this);
         this.boundControlSwitchClick = this.controlSwitchClick.bind(this);
-        this.boundOpenDebugPanel = this.openDebugPanel.bind(this);
+        this.boundDataSwitchClick = this.dataSwitchClick.bind(this);
         this.boundEmergencyOffClick = this.emergencyOffClick.bind(this);
+        this.boundModeSwitchClick = this.modeSwitchClick.bind(this);
+        this.boundOpenDebugPanel = this.openDebugPanel.bind(this);
         this.boundPanelUnload = this.panelUnload.bind(this);
         this.boundShutDown = this.shutDown.bind(this);
+        this.boundUpdatePanel = this.updatePanel.bind(this);
 
         // Create the Control Panel window
         let geometry = this.config.formatWindowGeometry("ControlPanel");
@@ -123,8 +126,9 @@ class ControlPanel {
         this.doc = ev.target;
         this.window = this.doc.defaultView;
         let body = this.doc.body;
+        this.$$("EmulatorVersion").textContent = Version.retro1130Version;
 
-        // Main Panel register and flip-flop lamps.
+        // Main Panel registers.
         this.IReg = new PanelRegister(this.doc, "IR", 1, 15);
         this.MReg = new PanelRegister(this.doc, "MR", 1, 15);
         this.BReg = new PanelRegister(this.doc, "BR", 0, 15);
@@ -134,7 +138,8 @@ class ControlPanel {
 
         this.TReg =  new PanelRegister(this.doc, "T",  0, 7);
         this.ORReg = new PanelRegister(this.doc, "OR", 0, 4);
-        this.CEReg = new PanelRegister(this.doc, "CE", 0, 7);
+        this.ILReg = new PanelRegister(this.doc, "IL", 0, 5);
+        this.CEReg = new PanelRegister(this.doc, "CE", 1, 8);
         this.CCReg = new PanelRegister(this.doc, "CC", 0, 5);
 
         // Execution State flip-flops.
@@ -148,11 +153,11 @@ class ControlPanel {
         this.X7FF =  new PanelLamp(this.doc, "X7");
 
         // Operation flip-flops.
-        this.IF5FF = new PanelLamp(this.doc, "IF5");
-        this.IT6FF = new PanelLamp(this.doc, "IT6");
-        this.IY7FF = new PanelLamp(this.doc, "IY7");
-        this.IM8FF = new PanelLamp(this.doc, "IM8");
-        this.IM9FF = new PanelLamp(this.doc, "IM9");
+        this.F5FF = new PanelLamp(this.doc, "IF5");
+        this.T6FF = new PanelLamp(this.doc, "IT6");
+        this.T7FF = new PanelLamp(this.doc, "IT7");
+        this.M8FF = new PanelLamp(this.doc, "IM8");
+        this.M9FF = new PanelLamp(this.doc, "IM9");
 
         this.P1FF =  new PanelLamp(this.doc, "P1");
         this.P2FF =  new PanelLamp(this.doc, "P2");
@@ -169,6 +174,9 @@ class ControlPanel {
         this.TCFF =  new PanelLamp(this.doc, "TC");
         this.ZRFF =  new PanelLamp(this.doc, "ZR");
 
+        this.CFF  =  new PanelLamp(this.doc, "CRC");
+        this.OFF  =  new PanelLamp(this.doc, "CRO");
+
         // Synchronous Communication Adapter flip-flops.
         this.RDYFF = new PanelLamp(this.doc, "RDY");
         this.ABLFF = new PanelLamp(this.doc, "ABL");
@@ -180,9 +188,11 @@ class ControlPanel {
         this.CPFF =  new PanelLamp(this.doc, "CP");
 
         // Console Toggle switches.
-        this.alarmSwitch = new ConsoleToggleSwitch(this.doc, "AlarmSwitch", "ALARM", "ON", "OFF");
         this.powerSwitch = new ConsoleToggleSwitch(this.doc, "PowerSwitch", "POWER", "ON", "OFF");
+        this.alarmSwitch = new ConsoleToggleSwitch(this.doc, "AlarmSwitch", "ALARM", "ON", "OFF");
+        this.alarmSwitch.set(this.config.getNode("ControlPanel.alarmSwitch"));
         this.keyboardSwitch = new ConsoleToggleSwitch(this.doc, "KeyboardSwitch", "KEYBOARD", "CONSOLE", "KEYBOARD");
+        this.keyboardSwitch.set(this.config.getNode("ControlPanel.keyboardSwitch"));
 
         // Console Status lamps.
         this.spare1Lamp = new ColoredLamp(this.doc, "Spare1Lamp", "whiteLampLit");
@@ -201,12 +211,16 @@ class ControlPanel {
         this.loadIARBtn = new PanelButton(this.doc, "LoadIARBtn", "blueButtonDown");
         this.programLoadBtn = new PanelButton(this.doc, "ProgramLoadBtn", "blueButtonDown");
 
-        // Console Entry switches.
-        const switchTable = this.$$("ConsoleSwitchTable");
+        // Console Data Entry switches.
+        const switchTable = this.$$("DataSwitchTable");
         const switchCells = switchTable.tBodies[0].rows[1].cells;
-        this.entrySwitches = new Array(16);
-        for (var i=0; i<16; ++i) {
-            this.entrySwitches[i] = new SimpleToggleSwitch(switchCells[i], this.doc, `EntrySwitch_${i}`);
+        var switchMask = this.config.getNode("ControlPanel.dataEntrySwitchMask") & 0xFFFF;
+        p.dataEntrySwitchMask = switchMask;
+        this.dataEntrySwitches = new Array(16);
+        for (var i=15; i>=0; --i) {
+            this.dataEntrySwitches[i] = new SimpleToggleSwitch(switchCells[i], this.doc, `EntrySwitch_${i}`);
+            this.dataEntrySwitches[i].set(switchMask & 1);
+            switchMask >>= 1;
         }
 
         // Console Mode Switch
@@ -217,20 +231,26 @@ class ControlPanel {
             modePositions.push(a);
         }
 
-        //p.modeSwitch = this.config.getNode("ControlPanel.ModeSwitch");
+        p.modeSwitch = this.config.getNode("ControlPanel.modeSwitch");
         this.modeSwitch = new ConsoleModeSwitch(this.$$("ModeSwitchDiv"),
-                "ModeSwitch", 3, modePositions, modeCaptions);
+                "ModeSwitch", p.modeSwitch, modePositions, modeCaptions);
 
-
-        this.$$("EmulatorVersion").textContent = Version.retro1130Version;
+        // Event Registration.
         window.document.addEventListener("visibilitychange", this.boundChangeVisibility);
         this.window.addEventListener("beforeunload", this.boundBeforeUnload);
         this.window.addEventListener("unload", this.boundPanelUnload);
+        this.modeSwitch.setChangeListener(this.boundModeSwitchClick);
+        this.$$("DataSwitchTable").addEventListener("click", this.boundDataSwitchClick);
         this.powerSwitch.removeClickEvent();
         this.powerSwitch.addEventListener("dblclick", this.boundShutDown);
-        ////this.$$("OperatorContainer").addEventListener("click", this.boundControlSwitchClick);
-        ////this.modeSwitch.setChangeListener(this.boundModeSwitchChange);
-        ////this.$$("EmergencyOffSwitch").addEventListener("dblclick", this.boundEmergencyOffClick);
+        this.alarmSwitch.addEventListener("click", this.boundControlSwitchClick);
+        this.keyboardSwitch.addEventListener("click", this.boundControlSwitchClick);
+        this.programStartBtn.addEventListener("click", this.boundControlSwitchClick);
+        this.immStopBtn.addEventListener("click", this.boundControlSwitchClick);
+        this.programStopBtn.addEventListener("click", this.boundControlSwitchClick);
+        this.resetBtn.addEventListener("click", this.boundControlSwitchClick);
+        this.loadIARBtn.addEventListener("click", this.boundControlSwitchClick);
+        this.programLoadBtn.addEventListener("click", this.boundControlSwitchClick);
         this.$$("IBMLogo").addEventListener("dblclick", this.boundOpenDebugPanel);
 
         // Power up and initialize the system.
@@ -427,7 +447,7 @@ class ControlPanel {
         };
 
         //----------------------------
-        this.$$("RegisterViewCheck").checked = this.registerView;
+        this.$$("StatsViewCheck").checked = this.statsView;
         this.$$("TracingCheck").checked = p.tracing;
 
         this.$$("DebugPanelDiv").style.display = "block";
@@ -469,23 +489,76 @@ class ControlPanel {
             }
         }
 
-        // Register View & Delay Stats Tables **DEBUG**
-        if (this.registerView) {
-            this.$$("ViewOR1").textContent = p.regOR1.toBCDString();
-            this.$$("ViewOR2").textContent = p.regOR2.toBCDString();
-            this.$$("ViewOR3").textContent = p.regOR3.toBCDString();
-            this.$$("ViewOR4").textContent = p.regOR4.toBCDString();
-            this.$$("ViewOR5").textContent = p.regOR5.toBCDString();
-            this.$$("ViewCR1").textContent = p.regCR1.toBCDString();
-            this.$$("ViewMAR").textContent = p.regMAR.toBCDString();
-            this.$$("ViewIR1").textContent = p.regIR1.toBCDString();
-            this.$$("ViewIR2").textContent = p.regIR2.toBCDString();
-            this.$$("ViewIR3").textContent = p.regIR3.toBCDString();
-            this.$$("ViewIR4").textContent = p.regIR4.toBCDString();
-            this.$$("ViewPR1").textContent = p.regPR1.toBCDString();
-            this.$$("ViewPR2").textContent = p.regPR2.toBCDString();
-            this.$$("ViewXBR").textContent = p.regXBR.toBCDString();
+        // Main Panel registers.                                // Main Panel registers.
+        this.IReg.updateLampGlow(p.regI.glow);
+        this.MReg.updateLampGlow(p.regM.glow);
+        this.BReg.updateLampGlow(p.regB.glow);
+        this.DReg.updateLampGlow(p.regD.glow);
+        this.AReg.updateLampGlow(p.regA.glow);
+        this.QReg.updateLampGlow(p.regQ.glow);
 
+        this.TReg.updateLampGlow(p.regT.glow);
+        this.ORReg.updateLampGlow(p.regOR.glow);
+        this.ILReg.updateLampGlow(p.regIL.glow);
+        this.CEReg.updateLampGlow(p.regCE.glow);
+        this.CCReg.updateLampGlow(p.regCC.glow);
+
+        // Execution State flip-flops.
+        this.I1FF.set(p.ffI1.glow);
+        this.I2FF.set(p.ffI2.glow);
+        this.IXFF.set(p.ffIX.glow);
+        this.IAFF.set(p.ffIA.glow);
+        this.E1FF.set(p.ffE1.glow);
+        this.E2FF.set(p.ffE2.glow);
+        this.E3FF.set(p.ffE3.glow);
+        this.X7FF.set(p.ffX7.glow);
+
+        // Operation flip-flops.
+        this.F5FF.set(p.ffF5.glow);
+        this.T6FF.set(p.regTag.glow[0]);
+        this.T7FF.set(p.regTag.glow[1]);
+        this.M8FF.set(p.ffM8.glow);
+        this.M9FF.set(p.ffM9.glow);
+
+        this.P1FF.set(p.ffP1.glow);
+        this.P2FF.set(p.ffP2.glow);
+        this.WFF.set(p.ffW.glow);
+        this.ADDFF.set(p.ffADD.glow);
+        this.ACFF.set(p.ffAC.glow);
+        this.SCFF.set(p.ffSC.glow);
+
+        this.XR1FF.set(p.ffXR1.glow);
+        this.XR2FF.set(p.ffXR2.glow);
+        this.XR3FF.set(p.ffXR3.glow);
+
+        this.ASFF.set(p.ffAS.glow);
+        this.TCFF.set(p.ffTC.glow);
+        this.ZRFF.set(p.ffZR.glow);
+
+        this.CFF.set(p.ffC.glow);
+        this.OFF.set(p.ffO.glow);
+
+        // Synchronous Communication Adapter flip-flops.
+        this.RDYFF.set(p.ffRDY.glow);
+        this.ABLFF.set(p.ffABL.glow);
+        this.RECFF.set(p.ffREC.glow);
+        this.TSMFF.set(p.ffTSM.glow);
+        this.BFRFF.set(p.ffBFR.glow);
+        this.CLXFF.set(p.ffCLX.glow);
+        this.DIFF.set(p.ffDI.glow);
+        this.CPFF.set(p.ffCP.glow);
+
+        // Console Status lamps.
+        this.spare1Lamp = new ColoredLamp(this.doc, "Spare1Lamp", "whiteLampLit");
+        this.diskUnlockLamp = new ColoredLamp(this.doc, "DiskUnlockLamp", "whiteLampLit");
+        this.fileReadyLamp = new ColoredLamp(this.doc, "FileReadyLamp", "greenLampLit");
+        this.runLamp = new ColoredLamp(this.doc, "RunLamp", "greenLampLit");
+        this.parityCheckLamp = new ColoredLamp(this.doc, "ParityCheckLamp", "redLampLit");
+        this.kbSelectLamp = new ColoredLamp(this.doc, "KBSelectLamp", "whiteLampLit");
+        this.formsCheckLamp = new ColoredLamp(this.doc, "FormsCheckLamp", "yellowLampLit");
+
+        // Run-time Performance Stats Tables.
+        if (this.statsView) {
             const now = performance.now();
             let runTime = p.runTime;
             while (runTime < 0) {
@@ -510,122 +583,73 @@ class ControlPanel {
 
     /**************************************/
     controlSwitchClick(ev) {
-        /* Event handler for the pane's switch controls */
-        let e = ev.target;
-        let modifyClicked = false;      // MODIFY button was pressed this time
-        let resetClicked = false;       // RESET button was pressed this time
+        /* Event handler for the control fames' switch/button controls */
+        let e = ev.currentTarget;
 
-
-        /**********
         const p = this.context.processor;
 
-        ////if (e.tagName == "IMG" && e.parentElement.id.endsWith("Switch")) {
-        ////    e = e.parentElement;        // adjust for clicking image of ToggleSwitch objects
-        ////}
-        **********/
-
         switch (e.id) {
-        /**********
-        case "PowerSwitch":
-            if (ev.type == "dblclick") {
-                this.shutDown();
-            }
+        case "AlarmSwitch":
+            this.config.putNode("ControlPanel.alarmSwitch", this.alarmSwitch.state);
+            p.alarmSwitch = this.alarmSwitch.state;
+            console.debug("Alarm Switch:       ", this.alarmSwitch.state);
+            break;
+        case "KeyboardSwitch":
+            this.config.putNode("ControlPanel.keyboardSwitch", this.keyboardSwitch.state);
+            p.keyboardSwitch = this.keyboardSwitch.state;
+            console.debug("Keyboard Switch:    ", this.keyboardSwitch.state);
+            break;
+        case "ProgramStartBtn":
+            // TBD
+            console.debug("Program Start Button");
+            break;
+        case "ImmStopBtn":
+            // TBD
+            console.debug("Imm Stop Button");
+            break;
+        case "ProgramStopBtn":
+            // TBD
+            console.debug("Program Stop Button");
             break;
         case "ResetBtn":
-            p.manualReset();
+            // TBD
+            console.debug("Reset Button");
             break;
-        case "ModifyBtn":
-            modifyClicked = true;
-            this.modifyLatch = 1;
-            this.modifyBtn.setButtonDown();     // show that it's now armed
+        case "LoadIARBtn":
+            // TBD
+            console.debug("Load IAR Button");
             break;
-        case "CheckResetBtn":
-            if (!this.modifyLatch) {
-                p.checkReset();
-            } else {
-                p.enableMemoryClear();
-                this.modifyBtn.setButtonUp();   // clear the armed appearance
-            }
+        case "ProgramLoadBtn":
+            // TBD
+            console.debug("Program Load Button");
             break;
-        case "DisplayMARBtn":
-            p.displayMAR();
-            break;
-        case "SaveBtn":
-            p.saveIR1();
-            break;
-        case "InsertBtn":
-            p.insert(false);
-            break;
-        case "ReleaseBtn":
-            p.release();
-            break;
-        case "StartBtn":
-            p.start();
-            break;
-        case "StopSIEBtn":
-            p.stopSIE();
-            break;
-        case "StopSCEBtn":
-            p.stopSCE();
-            break;
-        case "Dummy1Switch":            // non-functional, just turn it back off
-            this.dummy1Switch.flip();
-            this.window.setTimeout(() => {this.dummy1Switch.flip()}, 250);
-            break;
-        case "DiskStopSwitch":
-            this.diskStopSwitch.flip();
-            this.config.putNode("ControlPanel.DiskStopSW", this.diskStopSwitch.state);
-            p.diskStopSwitch = this.diskStopSwitch.state;
-            p.verifyCheckStop();
-            break;
-        case "ParityStopSwitch":
-            this.parityStopSwitch.flip();
-            this.config.putNode("ControlPanel.ParityStopSW", this.parityStopSwitch.state);
-            p.parityStopSwitch = this.parityStopSwitch.state;
-            p.verifyCheckStop();
-            break;
-        case "IOStopSwitch":
-            this.ioStopSwitch.flip();
-            this.config.putNode("ControlPanel.IOStopSW", this.ioStopSwitch.state);
-            p.ioStopSwitch = this.ioStopSwitch.state;
-            p.verifyCheckStop();
-            break;
-        case "OflowStopSwitch":
-            this.oflowStopSwitch.flip();
-            this.config.putNode("ControlPanel.OflowStopSW", this.oflowStopSwitch.state);
-            p.oflowStopSwitch = this.oflowStopSwitch.state;
-            p.verifyCheckStop();
-            break;
-        case "Program1Switch":
-            this.program1Switch.flip();
-            this.config.putNode("ControlPanel.Program1SW", this.program1Switch.state);
-            p.program1Switch = this.program1Switch.state;
-            break;
-        case "Program2Switch":
-            this.program2Switch.flip();
-            this.config.putNode("ControlPanel.Program2SW", this.program2Switch.state);
-            p.program2Switch = this.program2Switch.state;
-            break;
-        case "Program3Switch":
-            this.program3Switch.flip();
-            this.config.putNode("ControlPanel.Program3SW", this.program3Switch.state);
-            p.program3Switch = this.program3Switch.state;
-            break;
-        case "Program4Switch":
-            this.program4Switch.flip();
-            this.config.putNode("ControlPanel.Program4SW", this.program4Switch.state);
-            p.program4Switch = this.program4Switch.state;
-            break;
-        **********/
         }
     }
 
     /**************************************/
-    modeSwitchChange(position) {
+    dataSwitchClick(ev) {
+        /* Event handler for the console data entry switches */
+        const id = ev.target.id;
+        var switchMask = 0;
+
+        if (id.startsWith("EntrySwitch_")) {
+            for (var i=0; i<16; ++i) {
+                switchMask = (switchMask << 1) | this.dataEntrySwitches[i].state;
+            }
+
+            this.config.putNode("ControlPanel.dataEntrySwitchMask", switchMask);
+            this.context.processor.dataEntrySwitchMask = switchMask;
+            console.debug("Data Switches:      ", switchMask.toString(2).padStart(16, "0"));
+        }
+    }
+
+    /**************************************/
+    modeSwitchClick(position) {
         /* Handler for changes in the MARS Selector knob position */
 
         this.context.processor.modeSwitch = position;
-        this.config.putNode("ControlPanel.MARSelSW", position);
+        this.config.putNode("ControlPanel.modeSwitch", position);
+        console.debug("Mode Switch:        ", position);
     }
 
     /**************************************/
@@ -639,7 +663,7 @@ class ControlPanel {
             this.emulationSlowed = true;
             this.slowdownStartStamp = performance.now();
             this.context.startEmulationSlowdown(this.slowdownStartStamp);
-            ////this.context.processor.startEmulationSlowdown(this.slowdownStartStamp);
+            this.context.processor.startEmulationSlowdown(this.slowdownStartStamp);
             console.debug(`<Emulation slowdown started>  stamp=${this.slowdownStartStamp}`);
             clearTimeout(this.intervalToken);           // stop Control Panel refresh
             this.intervalToken = 0;                     // reset the token
@@ -659,7 +683,7 @@ class ControlPanel {
             const deltaTime = now - this.slowdownStartStamp;
             this.emulationSlowed = false;
             this.context.endEmulationSlowdown(this.slowdownStartStamp, deltaTime);
-            ////this.context.processor.endEmulationSlowdown(this.slowdownStartStamp, deltaTime);
+            this.context.processor.endEmulationSlowdown(this.slowdownStartStamp, deltaTime);
             console.debug(`<Emulation slowdown ended> stamp=${now}, delta=${deltaTime} ms`);
             this.$$("ThrottlingOverlayDiv").style.display = "none";
             if (this.intervalToken == 0) {
@@ -716,10 +740,17 @@ class ControlPanel {
 
         this.powerSwitch.set(0);
         this.window.setTimeout(() => {
+            this.modeSwitch.removeChangeListener(this.boundModeSwitchClick);
+            this.$$("DataSwitchTable").removeEventListener("click", this.boundDataSwitchClick);
             this.powerSwitch.removeEventListener("dblclick", this.boundShutDown);
-            ////this.$$("OperatorContainer").removeEventListener("click", this.boundControlSwitchClick);
-            ////this.modeSwitch.removeChangeListener(this.boundModeSwitchChange);
-            ////this.$$("EmergencyOffSwitch").removeEventListener("dblclick", this.boundEmergencyOffClick);
+            this.alarmSwitch.removeEventListener("click", this.boundControlSwitchClick);
+            this.keyboardSwitch.removeEventListener("click", this.boundControlSwitchClick);
+            this.programStartBtn.removeEventListener("click", this.boundControlSwitchClick);
+            this.immStopBtn.removeEventListener("click", this.boundControlSwitchClick);
+            this.programStopBtn.removeEventListener("click", this.boundControlSwitchClick);
+            this.resetBtn.removeEventListener("click", this.boundControlSwitchClick);
+            this.loadIARBtn.removeEventListener("click", this.boundControlSwitchClick);
+            this.programLoadBtn.removeEventListener("click", this.boundControlSwitchClick);
             ////this.$$("AlarmSound").pause();
             this.$$("IBMLogo").removeEventListener("dblClick", this.boundOpenDebugPanel);
             this.config.putWindowGeometry(this.window, "ControlPanel");

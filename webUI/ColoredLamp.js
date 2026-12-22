@@ -26,13 +26,23 @@ class ColoredLamp {
     blinking = false;                   // true when blinking
     blinkToken = 0;                     // setInterval token for blinking
 
-    constructor(doc, id, onClass) {
+    constructor(doc, id, offClass, onClass) {
         /* Parameters:
             doc         the DOM document object for the window.
             id          the DOM id for the lamp object.
+            offClass    CSS class name supplying the color of the lamp when it is off.
             onClass     CSS class name supplying the color of the lamp when it is fully lit */
 
-        this.litClass = onClass;
+        this.lampClass = offClass;          // css styling for an "off" lamp
+        this.litClass = onClass;            // css styling for an "on" lamp
+        this.levelClass = [                 // css class names for the lamp levels
+                "",
+                this.litClass + "1",
+                this.litClass + "2",
+                this.litClass + "3",
+                this.litClass + "4",
+                this.litClass + "5",
+                this.litClass];
 
         // visible DOM element
         this.element = doc.getElementById(id);
@@ -50,19 +60,17 @@ class ColoredLamp {
     /**************************************/
     set(state) {
         /* Changes the visible state of the lamp according to the value of "state", 0-1 */
-        const newState = Math.max(Math.min(Math.round(state + 0.4999), 1), 0);
+        const newState = Math.max(Math.min(Math.round(state*ColoredLamp.lampLevels + 0.4999),
+                                           ColoredLamp.lampLevels), 0);
 
         if (this.blinking) {
             this.blink(false);
         }
 
-        if (this.state != newState) {       // the state has changed
+        if (this.state != newState) {       // the state intensity has changed
+            this.element.classList.remove(this.levelClass[this.state]);
             this.state = newState;
-            if (newState) {
-                this.element.classList.add(this.litClass);
-            } else {
-                this.element.classList.remove(this.litClass);
-            }
+            this.element.classList.add(this.levelClass[newState]);
         }
     }
 
@@ -70,7 +78,7 @@ class ColoredLamp {
     flip() {
         /* Complements the visible state of the lamp */
 
-        this.set(1 - this.state);
+        this.set(ColoredLamp.lampLevels - this.state);
     }
 
     /**************************************/

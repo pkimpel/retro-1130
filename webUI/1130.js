@@ -12,15 +12,15 @@
 ***********************************************************************/
 
 import * as Version from "../emulator/Version.js";
-////import {Processor} from "../emulator/Processor.js";
+import {Processor} from "../emulator/Processor.js";
+import {ControlPanel} from "./ControlPanel.js";
+import {SystemConfig} from "./SystemConfig.js";
 
 ////import {CardReader} from "./CardReader.js";
 ////import {CardPunch} from "./CardPunch.js";
 ////import {DiskDrive} from "./DiskDrive.js";
 ////import {LinePrinter} from "./LinePrinter.js";
 ////import {Plotter} from "./Plotter.js";
-import {ControlPanel} from "./ControlPanel.js";
-import {SystemConfig} from "./SystemConfig.js";
 ////import {Typewriter} from "./Typewriter.js";
 
 
@@ -121,8 +121,9 @@ const globalLoad = (ev) => {
         window.addEventListener("beforeunload", beforeUnload);
 
         context.devices = {};
-        /**********
         context.processor = new Processor(context);
+
+        /**********
         if (config.getNode("Card.hasCard")) {
             context.devices.cardReader = new CardReader(context);
             context.devices.cardPunch = new CardPunch(context);

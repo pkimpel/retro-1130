@@ -157,7 +157,8 @@ BODY.panelBody {
     top:                0;
     left:               var(--lampFrame-width);
     right:              0;
-    height:             100%}
+    height:             100%;
+    background-color:   #DBCDB2}
 #ModeSwitchDiv {
     position:           absolute;
     top:                50%;
@@ -296,7 +297,7 @@ BODY.panelBody {
 
 /* Data Entry Switches Frame */
 
-#ConsoleSwitchFrame {
+#DataSwitchFrame {
     position:           absolute;
     top:                0;
     left:               50%;
@@ -305,31 +306,31 @@ BODY.panelBody {
     transform:          translate(-50%, 0);
     padding:            8px;
     background-color:   var(--panel-black)}
-#ConsoleSwitchTable {
+#DataSwitchTable {
     position:           relative;
     left:               50%;
     transform:          translate(-50%, 0);
     background-color:   var(--panel-black);
     border-collapse:    collapse}
-#ConsoleSwitchTable col {
+#DataSwitchTable col {
     min-width:          29px;
     max-width:          29px}
-#ConsoleSwitchTable TBODY TD {
+#DataSwitchTable TBODY TD {
     text-align:         center;
     color:              white;
     padding:            0}
-#ConsoleSwitchTable TBODY TR:nth-child(1) TD {
+#DataSwitchTable TBODY TR:nth-child(1) TD {
     font-size:          12px;
     font-weight:        bold;
     vertical-align:     bottom}
-#ConsoleSwitchTable TBODY TR:nth-child(2) TD {
+#DataSwitchTable TBODY TR:nth-child(2) TD {
     height:             30px;
     vertical-align:     top}
-#ConsoleSwitchTable TBODY TD.cellBarLeft {
+#DataSwitchTable TBODY TD.cellBarLeft {
     border-left:        2px solid white}
-#ConsoleSwitchTable TBODY TD.cellBarRight {
+#DataSwitchTable TBODY TD.cellBarRight {
     border-right:       2px solid white}
-#ConsoleSwitchTable .outerToggleControl {
+#DataSwitchTable .outerToggleControl {
     top:                50%;
     left:               50%;
     transform:          translate(-50%, -50%);

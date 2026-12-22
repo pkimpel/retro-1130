@@ -11,9 +11,7 @@
 * of properties.
 ************************************************************************
 * 2022-11-05  P.Kimpel
-*   Original version, from retro-g15 Util.js.
-* 2023-01-19  P.Kimpel
-*   Reformat to use newer JavaScript static and public field definitions.
+*   Original version, from retro-1620.
 ***********************************************************************/
 
 export {Envir};
@@ -27,6 +25,11 @@ class Envir {
 
     static maxMemorySize = 32768;       // maximum allowable memory on a 1130, words
     static minSliceTime = 5;            // minimum time slice before throttling, ms
+
+    static wordBits = 16;
+    static wordMask = 0xFFFF;
+    static signBitMask = 0x8000;
+    static magnitudeMask = 0x7FFF;
 
     // Table of 9-bit codes with odd parity computed over the low-order 8 bits.
     // Having the table include all 512 possible codes for eight bits means that
@@ -98,6 +101,29 @@ class Envir {
         0b111110000, 0b011110001, 0b011110010, 0b111110011, 0b011110100, 0b111110101, 0b111110110, 0b011110111, // 496-503
         0b011111000, 0b111111001, 0b111111010, 0b011111011, 0b111111100, 0b011111101, 0b011111110, 0b111111111];// 504-511
 
+    // Table of 1130 model numbers and attributes:
+    //      memory is the memory size in words
+    //      speed is the memory cycle time in milliseconds
+    //      disk indicates whether the configuration can support disk storage.
+    static modelAttributes = {
+        "1A": {memory:  4096, speed: 0.0036, disk: false},
+        "1B": {memory:  8192, speed: 0.0036, disk: false},
+        "1C": {memory: 16384, speed: 0.0036, disk: false},
+        "1D": {memory: 32768, speed: 0.0036, disk: false},
+        "2A": {memory:  4096, speed: 0.0036, disk: true },
+        "2B": {memory:  8192, speed: 0.0036, disk: true },
+        "2C": {memory: 16384, speed: 0.0036, disk: true },
+        "2D": {memory: 32768, speed: 0.0036, disk: true },
+        "3B": {memory:  8192, speed: 0.0022, disk: true },
+        "3C": {memory: 16384, speed: 0.0022, disk: true },
+        "3D": {memory: 32768, speed: 0.0022, disk: true },
+        "4A": {memory:  4096, speed: 0.0036, disk: true },
+        "4B": {memory:  8192, speed: 0.0036, disk: true },
+        "5B": {memory:  8192, speed: 0.0022, disk: false},
+        "5C": {memory: 16384, speed: 0.0022, disk: false},
+        "5D": {memory: 32768, speed: 0.0033, disk: false},
+    };
+
     // Unicode codepoints for special 1130 characters
     static glyphPillow = "\u25AE";
     static glyphRecMark = "\u2021";
@@ -106,23 +132,31 @@ class Envir {
 
     // Public Instance Properties
 
-    cycleTime = 0.                      // 1130 memory cycle time, ms (varies by configuration)
+    cycleTime = 0;                      // 1130 memory cycle period, ms (varies by configuration)
     eTime = 0;                          // current emulation time, ms
     eTimeSliceEnd = 0;                  // current emulation time slice end time, ms
     governor = new Timer();             // throttling delay timer
-    memorySize = 20000;                 // configured core memory size, digits
-    setIndicator = null;                // reference to Processor's setIndicator() method
+    hasDisk = false;                    // true if model has an inbuilt disk drive
+    memorySize = 0;                     // configured core memory size, words
+    model = "";                         // 1130 model designation (1A, 3B, etc.)
     tickTime = 0;                       // 1130 clock period, ms (T-clock period => cycleTime/8)
 
 
     /**************************************/
-    configure(cycleTime, memorySize) {
+    configure(model) {
         /* Called by system initialization to set the memory cycle time in
         milliseconds and the memory size in words */
+        const atts = Envir.modelAttributes[model];
 
-        this.cycleTime = cycleTime;
-        this.tickTime = cycleTime/8; // T-cycle period, ms
-        this.memorySize = memorySize;
+        this.model = model;
+        if (atts) {
+            this.cycleTime = atts.speed;        // memory cycle time, ms
+            this.tickTime = this.cycleTime/8;   // T-clock period, ms
+            this.memorySize = atts.memory;      // words
+            this.hasDisk = atts.disk;
+        }
+
+        return atts;
     }
 
     /**************************************/
@@ -144,10 +178,10 @@ class Envir {
 
     /**************************************/
     tick() {
-        /* Increments the emulation clock by one memory cycle time. Returns true
+        /* Increments the emulation clock by one T-clock time. Returns true
         if the time slice has expired */
 
-        this.eTime += this.cycleTime;
+        this.eTime += this.tickTime;
         return (this.eTime >= this.eTimeSliceEnd);
     }
 

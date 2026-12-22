@@ -25,7 +25,7 @@ import {FlipFlop} from "./FlipFlop.js";
 
 class Register {
 
-    constructor(bits, clock, invisible) {
+    constructor(bits, clock, visible) {
         /* Constructor for the generic Register class. Defines a binary, twos-
         complement register of "bits" bits.
 
@@ -33,8 +33,8 @@ class Register {
         It must support the following properties:
 
             clock.eTime reports the current emulation time in milliseconds.
-            Emulation time is used to compute lamp glow decay and a time-weighted
-            exponential average intensity.
+            Emulation time is used to compute lamp glow decay and a time-
+            weighted exponential average intensity.
 
             clock.cycleTime is the 1130 memory cycle period in ms.
 
@@ -42,9 +42,9 @@ class Register {
             is used in the lamp intensity calculation to guarantee that time
             moves forward between changes to the flip-flop state.
 
-        "invisible" should be true if the register does not have a visible
-        presence in the UI -- this will inhibit computing average lamp glow values
-        for the register.
+        "visible" should be true if the register has a visible presence in the
+        UI -- this will allow computing average lamp glow values for the
+        register.
 
         Note that it is important to increment clock.eTime in the caller AFTER
         setting new values in registers and flip-flops. This allows the average
@@ -52,7 +52,7 @@ class Register {
         that state */
 
         this.bits = bits;               // number of bits in register
-        this.visible = (invisible ? false : true);
+        this.visible = (visible ? true : false);
         this.lastETime = 0;             // emulation time register was last set
         this.clock = clock;             // local copy of clock object
         this.intVal = 0;                // binary value of register: read-only externally

@@ -74,7 +74,7 @@ class ConsoleToggleSwitch {
 
     /**************************************/
     removeClickEvent() {
-        /* Removes the intrinsic click event handler from the image element */
+        /* Removes the intrinsic click event handler from the element */
 
         this.element.removeEventListener("click", this.boundFlip);
     }

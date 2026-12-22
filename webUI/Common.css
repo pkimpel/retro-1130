@@ -310,6 +310,16 @@ BUTTON.whiteLamp {
     color:              black;
     background-color:   #949FAB;
     box-shadow:         2px 2px 4px black}
+BUTTON.whiteLit1 {
+    color:              #A5ACAE}
+BUTTON.whiteLit2 {
+    color:              #B7B9B0}
+BUTTON.whiteLit3 {
+    color:              #C9C6B3}
+BUTTON.whiteLit4 {
+    color:              #DCD4B6}
+BUTTON.whiteLit5 {
+    color:              #EEE1B8}
 BUTTON.whiteLit {
     color:              #FEB;
     box-shadow:         0 0 5px #FFB, 0 0 10px #FEE}    /* thanks to https://github.com/flagxor/forth1130 for this technique */
@@ -319,8 +329,18 @@ BUTTON.greenLamp {
     color:              white;
     background-color:   #24895E;
     box-shadow:         2px 2px 4px black}
+BUTTON.greenLit1 {
+    color:              #29975A}
+BUTTON.greenLit2 {
+    color:              #2FA555}
+BUTTON.greenLit3 {
+    color:              #34B351}
+BUTTON.greenLit4 {
+    color:              #3AC24C}
+BUTTON.greenLit5 {
+    color:              #3FCF48}
 BUTTON.greenLit {
-    background-color:   #4D4;                   /* #2E8863; */
+    background-color:   #4D4;
     box-shadow:         0 0 10px #0F0}
 
 BUTTON.redLamp {
@@ -328,6 +348,16 @@ BUTTON.redLamp {
     color:              white;
     background-color:   #A02319;
     box-shadow:         2px 2px 4px black}
+BUTTON.redLit1 {
+    color:              #AF1D15}
+BUTTON.redLit2 {
+    color:              #BF1811}
+BUTTON.redLit3 {
+    color:              #CF1204}
+BUTTON.redLit4 {
+    color:              #E00B08}
+BUTTON.redLit5 {
+    color:              #EF0604}
 BUTTON.redLit {
     background-color:   #F00;
     box-shadow:         0 0 15px #F00}
@@ -335,8 +365,18 @@ BUTTON.redLit {
 BUTTON.yellowLamp {
     cursor:             default;
     color:              black;
-    background-color:   #aac059;
+    background-color:   #AAC059;
     box-shadow:         2px 2px 4px black}
+BUTTON.yellowLit1 {
+    color:              #B5C74B}
+BUTTON.yellowLit2 {
+    color:              #C03F3C}
+BUTTON.yellowLit3 {
+    color:              #CCD72D}
+BUTTON.yellowLit4 {
+    color:              #D8DF1D}
+BUTTON.yellowLit5 {
+    color:              #E3E60F}
 BUTTON.yellowLit {
     background-color:   #EE0;
     box-shadow:         0 0 10px #FF0}

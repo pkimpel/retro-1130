@@ -31,6 +31,7 @@ class SimpleToggleSwitch {
             caption     optional caption element */
 
         this.state = 0;                     // current switch state, 0=off
+        this.boundFlip = this.flip.bind(this);
 
         // visible DOM element
         this.element = doc.createElement("div");
@@ -58,6 +59,8 @@ class SimpleToggleSwitch {
         if (parent) {
             parent.appendChild(this.element);
         }
+
+        this.element.addEventListener("click", this.boundFlip);
     }
 
     /**************************************/
@@ -80,17 +83,17 @@ class SimpleToggleSwitch {
         bit of "state" */
         let newState = state ? 1 : 0;
 
-        if (this.state ^ newState) {         // the state has changed
-            this.state = newState;
-            this.elementInput.checked = newState != 0;
-        }
+        this.state = newState;
+        this.elementInput.checked = newState != 0;
     }
 
     /**************************************/
-    flip() {
+    flip(ev) {
         /* Complements the visible state of the switch */
 
-        this.set(1 - this.state);
+        if (ev.target.tagName == "INPUT") {
+            this.state = this.elementInput.checked ? 1 : 0;
+        }
     }
 
     /**************************************/

@@ -55,13 +55,13 @@ class PanelRegister {
             this.lastValue = thisValue; // save it for next time
             lastValue ^= thisValue;     // determine which bits have changed
 
-            let b = 0;
+            let b = this.endBitNr;
             while (lastValue) {
                 if (lastValue & 0x01) {
                     this.lamps[b].set(thisValue & 1);
                 }
 
-                if (++b > this.endBitNr) {
+                if (--b < this.startBitNr) {
                     break;              // out of while loop
                 } else {
                     lastValue >>>= 1;
@@ -75,8 +75,9 @@ class PanelRegister {
     updateLampGlow(glow) {
         /* Update the register lamps from the bitwise intensity values in the
         array "glow" */
+        const endBitNr = this.endBitNr;
 
-        for (let b=startBitNr; b<=endBitNr; ++b) {
+        for (let b=this.startBitNr; b<=endBitNr; ++b) {
             this.lamps[b].set(glow[b]);
         }
     }

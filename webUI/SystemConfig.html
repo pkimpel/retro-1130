@@ -45,20 +45,39 @@
             title="Set configuration to original defaults">DEFAULTS</button>
     <button id=CancelBtn class="redButton">CANCEL</button>
     <button id=SaveBtn class="greenButton">SAVE</button>
-    <button id=ExportImportBtn DISABLED class="yellowButton">CONFIGURATION EXPORT/IMPORT</button>
+    <button id=ExportImportBtn DISABLED class="yellowButton" title="Not yet implemented"
+            >CONFIGURATION EXPORT/IMPORT</button>
 
 
     <div class=heading>System Properties:</div>
     <div class=details>
-        <select id=SystemMemorySize DISABLED>
-            <option          value=20000>20000
-            <option          value=40000>40000
-            <option          value=60000>60000
-        </select> Digit Memory Size<br>
         <input id=SystemPersistentWin  type=checkbox value=1>
                <label for=SystemPersistentWin>Persistent Window Positions</label><br>
         &nbsp;&nbsp;&nbsp;<input id=SystemMultiScreen  type=checkbox value=1 DISABLED>
                <label for=SystemMultiScreen>Use Multi-Screen Positioning</label><br>
+    </div>
+
+
+    <div class=heading>System Model:</div>
+    <div class=details>
+        <select id=SystemModel>
+            <option          value="1A">1A:  4096 words, 3.6&micro;s, no internal disk
+            <option          value="1B">1B:  8192 words, 3.6&micro;s, no internal disk
+            <option          value="1C">1C: 16384 words, 3.6&micro;s, no internal disk
+            <option          value="1D">1D: 32768 words, 3.6&micro;s, no internal disk
+            <option          value="2A">2A:  4096 words, 3.6&micro;s, internal disk
+            <option          value="2B">2B:  8192 words, 3.6&micro;s, internal disk
+            <option          value="2C">2C: 16384 words, 3.6&micro;s, internal disk
+            <option          value="2D">2D: 32768 words, 3.6&micro;s, internal disk
+            <option          value="3B">3B:  8192 words, 2.2&micro;s, internal disk
+            <option          value="3C">3C: 16384 words, 2.2&micro;s, internal disk
+            <option          value="3D">3D: 32768 words, 2.2&micro;s, internal disk
+            <option          value="4A">4A:  4096 words, 3.6&micro;s, internal disk
+            <option          value="4B">4B:  8192 words, 3.6&micro;s, internal disk
+            <option          value="5B">5B:  8192 words, 2.2&micro;s, no internal disk
+            <option          value="5C">5C: 16384 words, 2.2&micro;s, no internal disk
+            <option          value="5D">5D: 32768 words, 3.3&micro;s, no internal disk
+        </select>
     </div>
 
 
@@ -69,6 +88,7 @@
         Tab Stops: <span id=TabStops></span>
     </div>
 
+    <!-- Under Development
 
     <div class=heading>1442 Card Reader/Punch:</div>
     <div class=details>
@@ -184,6 +204,8 @@
             <td id=Disk3ImageName>&nbsp;
         </table>
     </div>
+
+    -->
 
     <div class=heading>&nbsp;</div>
 </div>
